@@ -18,10 +18,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=8"></script>
-<script src="../comun/alergenos.js?v=8"></script>
-<script src="../comun/valoraciones.js?v=8"></script>
-<script src="../comun/datos.js?v=8"></script>
+<script src="../comun/config.js?v=9"></script>
+<script src="../comun/alergenos.js?v=9"></script>
+<script src="../comun/valoraciones.js?v=9"></script>
+<script src="../comun/datos.js?v=9"></script>
 <style>
 :root{
   --paper:#f3eee4; --paper-2:#ebe4d6; --card:#fffdf8; --ink:#221d17; --ink-2:#5c5347; --ink-3:#8f8576;
@@ -732,7 +732,7 @@ async function renderRate(){
   const id=R.id; let all; try{ all=await DB.ratings([id]) }catch{ return }
   const r=all && all[id], el=document.getElementById('rate'); if(!r || !el || !R || R.id!==id) return;
   const has=r.avg!=null, f=RATE_MIN-r.n, tg=has?topTags(r):[];
-  el.innerHTML=`<div class="rate">${ringHtml(r.avg)}<div class="tx"><b>${has?`${rateWord(r.avg)}`:'Aún no tienes nota'}</b><span>${has?`${nRatings(r.n)} de clientes · ${nDishes(r.dishes)}`:`${r.n?`Llevas ${nRatings(r.n)}. Con ${f} más se publica tu nota media.`:`Se publica cuando ${RATE_MIN} clientes te valoren desde tu menú.`}`}</span>${tg.length?`<div class="tg">${tg.map(t=>`<span>${RATE_TAGS[t.k]} · ${t.n}</span>`).join('')}</div>`:''}</div></div>`;
+  el.innerHTML=`<div class="rate">${ringHtml(r.avg)}<div class="tx"><b>Atención a las alergias${has?`: ${rateWord(r.avg).toLowerCase()}`:''}</b><span>${has?`${nRatings(r.n)} de clientes · ${nDishes(r.dishes)}`:`${r.n?`Llevas ${nRatings(r.n)}. Con ${f} más se publica tu nota media.`:`Se publica cuando ${RATE_MIN} clientes valoren desde tu menú cómo atiendes las alergias.`}`}</span>${tg.length?`<div class="tg">${tg.map(t=>`<span>${RATE_TAGS[t.k]} · ${t.n}</span>`).join('')}</div>`:''}</div></div>`;
 }
 
 /* ---------- añadir plato: repetir uno guardado o crear uno nuevo ---------- */

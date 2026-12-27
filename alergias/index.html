@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=8"></script>
-<script src="../comun/alergenos.js?v=8"></script>
-<script src="../comun/valoraciones.js?v=8"></script>
-<script src="../comun/datos.js?v=8"></script>
+<script src="../comun/config.js?v=9"></script>
+<script src="../comun/alergenos.js?v=9"></script>
+<script src="../comun/valoraciones.js?v=9"></script>
+<script src="../comun/datos.js?v=9"></script>
 <style>
 :root{
   --forest:#12352b; --forest-2:#1b4a3c; --forest-3:#2a6150; --mint:#bfe8cf; --lime:#d9f26b;
@@ -692,15 +692,15 @@ function renderRating(still){
   const c=document.getElementById('rchipBox'), b=document.getElementById('rbox'); if(!c||!b) return;
   if(!RT){ c.innerHTML=b.innerHTML=''; return }
   const r=RT, has=r.avg!=null, st=still?' still':'';
-  c.innerHTML = `<button class="rchip" onclick="document.getElementById('rbox').scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'})">${ringHtml(r.avg,'xs'+st)}${has?`<span class="sc">${fmtScore(r.avg)}<small>/10</small></span>`:''}<span class="tx"><b>${has?`Clientes: ${rateWord(r.avg).toLowerCase()}`:'Aún sin nota de clientes'}</b>${nDishes(r.dishes)} · ${r.n?nRatings(r.n):'sin valoraciones'}</span></button>`;
+  c.innerHTML = `<button class="rchip" onclick="document.getElementById('rbox').scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'})">${ringHtml(r.avg,'xs'+st)}${has?`<span class="sc">${fmtScore(r.avg)}<small>/10</small></span>`:''}<span class="tx"><b>${has?`Atención a alergias: ${rateWord(r.avg).toLowerCase()}`:'Atención a alergias: sin nota'}</b>${nDishes(r.dishes)} · ${r.n?nRatings(r.n):'sin valoraciones'}</span></button>`;
   const tr=trialOf(rid), falta=RATE_MIN-r.n, max=has?Math.max(...r.dist):0, tg=has?topTags(r):[];
-  b.innerHTML = `<section class="rbox"><h3>${has?'Lo que opinan los clientes':'¿Qué tal has comido?'}</h3>
+  b.innerHTML = `<section class="rbox"><h3>Cómo atienden las alergias</h3>
     <div class="rtop">${ringHtml(r.avg,st)}<div class="w"><b>${has?rateWord(r.avg):r.n?`Falta${falta===1?'':'n'} ${falta} para tener nota`:'Todavía nadie ha valorado'}</b><span>${r.n?nRatings(r.n):`La nota sale con ${RATE_MIN} valoraciones`}</span><span>${nDishes(r.dishes)}</span></div></div>
     ${has?`<div class="rdist" role="img" aria-label="${RATE_BANDS.map((l,i)=>`Notas de ${l}: ${r.dist[i]}`).join('. ')}">${RATE_BANDS.map((l,i)=>`<span>${l}</span><i><u style="width:${r.dist[i]/max*100}%"></u></i><span>${r.dist[i]}</span>`).join('')}</div>`:''}
     ${tg.length?`<div class="rtags">${tg.map(t=>`<span>${RATE_TAGS[t.k]}<b>${t.n}</b></span>`).join('')}</div>`:''}
     ${tr?`<div class="trialn">${ringHtml(tr.score,'still')}<div><b>Tu nota de prueba: ${rateWord(tr.score).toLowerCase()}</b><span>Solo la ves tú, en este móvil. No cuenta en la nota del restaurante.</span></div></div>`:''}
-    <button class="btn ${mine||tr?'line':'forest'} block" onclick="openRate(${tr?'true':''})">${mine?`Tu nota es un ${mine.score} · Cambiar`:tr?'Cambiar mi nota de prueba':'Valorar este restaurante'}</button>
-    <p class="fine">La nota es la opinión de los clientes sobre su visita. No indica si un plato es seguro para ti.</p></section>`;
+    <button class="btn ${mine||tr?'line':'forest'} block" onclick="openRate(${tr?'true':''})">${mine?`Tu nota es un ${mine.score} · Cambiar`:tr?'Cambiar mi nota de prueba':'Valorar cómo atienden las alergias'}</button>
+    <p class="fine">Es la opinión de otros clientes, no una garantía. Aunque la nota sea alta, confirma siempre tus alérgenos con el personal.</p></section>`;
 }
 /* Sin cuenta se puede probar a valorar: esa nota se queda en este móvil y no cuenta en la nota pública */
 const trialOf = id => (!email && !mine && L.get('trial',{})[id]) || null;
@@ -717,7 +717,7 @@ function rateSheet(body){
   let e=document.querySelector('.rs');
   if(!e){
     rateBack=document.activeElement;
-    e=document.createElement('div'); e.className='rs'; e.setAttribute('role','dialog'); e.setAttribute('aria-modal','true'); e.setAttribute('aria-label','Valorar el restaurante');
+    e=document.createElement('div'); e.className='rs'; e.setAttribute('role','dialog'); e.setAttribute('aria-modal','true'); e.setAttribute('aria-label','Valorar cómo atienden las alergias');
     e.onclick=x=>{ if(x.target===e) closeRate() }; document.body.appendChild(e); document.body.style.overflow='hidden'; addEventListener('keydown',rateKey);
   }
   e.innerHTML=`<div class="rs-card">${body}<button class="x" onclick="closeRate()" aria-label="Cerrar">×</button></div>`;
@@ -752,17 +752,17 @@ async function openRate(trial){
     return;
   }
   const old = trial ? trialOf(rid) : mine || L.get('trial',{})[rid];   // al pasar a cuenta, se parte de la nota de prueba
-  let score=old?old.score:0; const tags=new Set(old?old.tags:[]);
-  const e=rateSheet(`<h2>¿Qué tal en ${esc(scanned.name)}?</h2>
+  let score=old?old.score:0; const tags=new Set(old?old.tags.filter(k=>RATE_TAGS[k]):[]);
+  const e=rateSheet(`<h2>¿Cómo te han atendido con las alergias?</h2><p class="fine" style="font-size:15px;margin-top:8px">En ${esc(scanned.name)}. Piensa solo en los alérgenos: si estaban claros y si el personal supo responderte.</p>
     ${trial?`<div class="tnote"><b>Nota de prueba.</b> Se queda en este móvil y no cuenta en la nota del restaurante.<button onclick="openRate('correo')">Quiero que cuente</button></div>`:''}
     <div class="dial"><span id="rdial"></span><span id="rword" aria-live="polite"></span></div>
     <div class="nums" role="group" aria-label="Tu nota del 1 al 10">${Array.from({length:10},(_,i)=>`<button data-s="${i+1}">${i+1}</button>`).join('')}</div>
-    <p class="q">¿Qué te ha gustado? <span>Opcional</span></p>
+    <p class="q">¿Qué han hecho bien? <span>Opcional</span></p>
     <div class="tagp">${Object.entries(RATE_TAGS).map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('')}</div>
     <p class="ferr" role="alert" hidden></p>
     <button class="btn forest block" id="rgo" style="margin-top:24px"></button>
     ${(trial?old:mine)?'<button class="btn ghost block" id="rdel" style="color:var(--bad);margin-top:4px">Borrar mi nota</button>':''}
-    <p class="fine">${trial?'':'Valora tu visita. Es anónima para el restaurante. '}Si has tenido una reacción alérgica, avisa al personal y llama al 112.</p>`);
+    <p class="fine">${trial?'':'El restaurante no ve quién pone la nota. '}Si un plato llevaba un alérgeno sin marcar, díselo al restaurante para que lo corrija. Si has tenido una reacción alérgica, avisa al personal y llama al 112.</p>`);
   const go=document.getElementById('rgo'), er=e.querySelector('.ferr');
   const paint=()=>{
     document.getElementById('rdial').innerHTML=ringHtml(score,'xl still');
@@ -903,7 +903,7 @@ function home(fresh){
       ${rec.length?`<div class="sec">Tus restaurantes</div><div class="recent">${rec.map(r=>`<a href="#r=${esc(r.rid)}"><span class="ini">${esc(initials(r.name))}</span><span class="t"><b>${esc(r.name)}</b><span data-rt="${esc(r.rid)}">Ver qué puedo comer</span></span>${CHEV.replace('m6 9 6 6 6-6','m9 6 6 6-6 6')}</a>`).join('')}</div>`:''}
     </div></div>`;
   stagger(document.getElementById('hm'));
-  if(rec.length) DB.ratings(rec.map(r=>r.rid)).then(all=>{ if(all) document.querySelectorAll('[data-rt]').forEach(e=>{ const r=all[e.dataset.rt]; if(r) e.textContent = `${r.avg!=null?`${fmtScore(r.avg)}/10 · `:''}${nDishes(r.dishes)}` }) }).catch(()=>{});
+  if(rec.length) DB.ratings(rec.map(r=>r.rid)).then(all=>{ if(all) document.querySelectorAll('[data-rt]').forEach(e=>{ const r=all[e.dataset.rt]; if(r) e.textContent = `${r.avg!=null?`${fmtScore(r.avg)}/10 en alergias · `:''}${nDishes(r.dishes)}` }) }).catch(()=>{});
 }
 
 /* ---------- perfil ---------- */

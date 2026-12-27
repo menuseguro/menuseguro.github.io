@@ -1,12 +1,14 @@
 /* ==========================================================================
-   MenúSeguro · valoraciones (nota sobre 10)
+   MenúSeguro · valoraciones: cómo atiende el restaurante las alergias (nota sobre 10)
+   No es una nota general del sitio (comida, precio, ambiente): para eso ya está Google.
    Lo que comparten la app del cliente y la del restaurante para pintar la nota.
    ========================================================================== */
 const RATE_MIN = 3;      // valoraciones necesarias para enseñar la media (igual que en ratings_summary)
-const RATE_TAGS = {comida:'Comida rica', trato:'Buen trato', alergenos:'Alérgenos bien explicados', rapido:'Servicio rápido', precio:'Buen precio', sitio:'Sitio agradable'};
+// La base de datos también admite 'precio' y 'sitio', de la primera versión: ya no se usan
+const RATE_TAGS = {alergenos:'Alérgenos bien indicados', trato:'El personal sabía del tema', comida:'Varias opciones para mí', rapido:'Resolvieron mis dudas rápido'};
 const RATE_BANDS = ['9-10','7-8','5-6','3-4','1-2'];
 const fmtScore = s => Number(s).toLocaleString('es-ES',{maximumFractionDigits:1});
-const rateWord = s => s>=9?'Excelente':s>=8?'Muy bueno':s>=7?'Bueno':s>=5?'Correcto':s>=3?'Mejorable':'Malo';
+const rateWord = s => s>=9?'Excelente':s>=8?'Muy buena':s>=7?'Buena':s>=5?'Correcta':s>=3?'Mejorable':'Mala';
 const nRatings = n => `${n} ${n===1?'valoración':'valoraciones'}`;
 const nDishes = n => `${n} ${n===1?'plato subido':'platos subidos'}`;
 

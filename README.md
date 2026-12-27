@@ -65,5 +65,5 @@ y abre <http://localhost:8765/restaurante/>.
 
 - Cualquiera puede **leer** el menú de un restaurante (es lo que muestra el QR), pero solo su dueño puede cambiarlo.
 - El perfil de alergias de cada cliente solo lo puede ver y cambiar él mismo.
-- Las valoraciones son de clientes con correo confirmado, una por persona. Solo se publican los totales, con media a partir de 3.
+- Las valoraciones son solo sobre cómo atiende el restaurante las alergias, no sobre la comida o el local. Son de clientes con correo confirmado, una por persona. Solo se publican los totales, con media a partir de 3.
 - Aviso legal visible en la app: la información la declara el restaurante y el cliente debe confirmarla con el personal.
