@@ -2,94 +2,203 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3eee4">
-<title>menúseguro · Tu menú con alérgenos, en un QR</title>
-<meta name="description" content="Marca los alérgenos de tus platos e imprime un QR fijo. Tus clientes ven al momento qué pueden comer.">
+<title>menúseguro para restaurantes</title>
+<meta name="claude:search" content="Página de presentación de menúseguro, una app para que los restaurantes enseñen los alérgenos de su menú con un código QR. Se puede probar un menú de ejemplo eligiendo alergias y ver qué platos quedan. Tiene fondo lima y verde oscuro, capturas de la app y contacto por correo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Marca los alérgenos de tus platos y pon un QR en la mesa. Cada cliente ve en su móvil qué puede pedir.">
+<meta name="theme-color" content="#d9f26b">
+<link rel="canonical" href="https://menuseguro.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="menúseguro">
+<meta property="og:url" content="https://menuseguro.github.io/">
+<meta property="og:title" content="menúseguro para restaurantes">
+<meta property="og:description" content="Marca los alérgenos de tus platos y pon un QR en la mesa. Cada cliente ve en su móvil qué puede pedir.">
+<meta property="og:image" content="https://menuseguro.github.io/portada/vista.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="restaurante/iconos/icono-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f3eee4;--paper2:#ebe4d6;--card:#fffdf8;--ink:#221d17;--ink2:#5c5347;--line:#e0d7c6;--tomato:#c4472b;--tomato-ink:#8e2f1a;--soft:#f8e1d8;--olive:#56663a;--osoft:#e6ead8;--ochre:#8a5a08;--csoft:#f7ebcf;--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
-.w{max-width:1040px;margin:0 auto;padding:0 22px}
-header .w{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:12px}
-.brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font:600 22px var(--serif)}.brand i{font-weight:400;color:var(--tomato)}.logo{width:30px;height:30px;color:var(--tomato)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px}
-h1{font-size:clamp(40px,7vw,68px)}h1 i{color:var(--tomato);font-weight:400}h2{font-size:clamp(30px,4.5vw,42px)}h3{font-size:22px}p{margin:0 0 14px;color:var(--ink2)}
-.btn{display:inline-block;background:var(--tomato);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px}.btn:hover{background:var(--tomato-ink)}
-.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.g:hover{background:var(--paper2)}
-.btn.s{padding:9px 16px;font-size:15px}
-.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:40px;padding-bottom:72px}
-.lead{font-size:20px;max-width:34ch}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.phone{justify-self:center;width:100%;max-width:310px;background:var(--card);border:9px solid var(--ink);border-radius:40px;padding:22px 16px;box-shadow:0 30px 60px -30px rgba(60,40,10,.5)}
-.phone small{display:block;color:var(--ink2);margin-bottom:12px}
-.dish{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:11px 0;line-height:1.3;font-weight:600;font-size:15px}
-.dish em{font-style:normal;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
-.ok{background:var(--osoft);color:var(--olive)}.no{background:var(--soft);color:var(--tomato-ink)}.tr{background:var(--csoft);color:var(--ochre)}
-section{padding:68px 0}.alt{background:var(--paper2)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.card p{margin:0}
-.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 18px var(--serif);margin-bottom:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0;list-style:none}.chips li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px}summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0}
-.cta{background:var(--ink);color:var(--paper);text-align:center}.cta p{color:#d9d0bf;max-width:48ch;margin-inline:auto}.cta .mail{margin:18px auto 0;word-break:break-all}.cta a:not(.btn){color:var(--paper)}
-footer{padding:28px 0;font-size:14px;color:var(--ink2)}footer a{color:inherit}
-@media(max-width:780px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:20px}section{padding:52px 0}}
+:root{color-scheme:light;--lima:#d9f26b;--bosque:#12352b;--bosque2:#1b4a3c;--menta:#bfe8cf;--tomate:#c4472b;--tinta:#10231d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tomate);outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1200px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.03;text-wrap:balance}
+h2{font-size:clamp(33px,4.6vw,54px)}h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+p{margin:0;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:8px;border:2px solid var(--bosque);background:var(--bosque);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--bosque2)}.btn.b{background:none;color:var(--bosque)}.btn.b:hover{background:#12352b14}
+.marca{display:flex;align-items:center;gap:9px;text-decoration:none;font:600 23px Fraunces,Georgia,serif;letter-spacing:-.02em}.marca i{font-weight:400}.marca svg{width:30px;height:30px}
+
+.hero{background:var(--lima);color:var(--bosque);position:relative;overflow:hidden}
+nav{position:relative;z-index:2;display:flex;align-items:center;gap:30px;padding:20px max(5vw,18px);max-width:calc(1200px + 10vw);margin:0 auto}
+nav .marca{margin-right:auto}nav a:not(.marca){font-weight:600;text-decoration:none;padding:10px 0}nav a:not(.marca):hover{text-decoration:underline;text-underline-offset:5px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px;padding:0 max(5vw,18px);max-width:calc(1200px + 10vw);min-height:630px}
+.txt{align-self:center;padding:24px 0 88px;position:relative;z-index:2}
+h1{font-size:clamp(42px,5vw,68px)}
+.txt p{font-size:20px;line-height:1.45;max-width:33em;margin:24px 0 32px}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.mesa{position:relative}
+.mesa>svg{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-46%,-50%)}
+.tel{position:relative;width:300px;border-radius:44px;background:#0b1613;padding:9px;box-shadow:inset 0 0 0 2px #41544c}
+.tel img{border-radius:35px;width:100%;height:auto}
+.mesa .tel{position:absolute;left:50%;top:26px;margin-left:-96px;transform:rotate(7deg);box-shadow:inset 0 0 0 2px #41544c,-22px 26px 0 #12352b2e}
+.atril{position:absolute;left:0;bottom:44px;width:176px;background:#fff;padding:18px 18px 14px;transform:rotate(-8deg);box-shadow:-10px 14px 0 #12352b2e;text-align:center;font-weight:700;font-size:15px;line-height:1.25;border-radius:4px;z-index:2}.atril svg{width:100%;display:block;margin-bottom:12px}
+
+.prueba{background:var(--bosque);color:#fff}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.prueba .lead{color:var(--menta);font-size:19px;margin:18px 0 28px;max-width:32em}
+.alg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.alg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:8px 4px;border:0;border-radius:8px;background:var(--bosque2);font-size:14px;font-weight:600;line-height:1.15}
+.alg button:hover{background:#26604f}.alg button[aria-pressed=true]{background:var(--lima);color:var(--bosque)}.alg .ico{width:28px;height:28px}
+.traz{display:flex;gap:12px;align-items:center;margin-top:20px;min-height:44px;cursor:pointer;font-weight:600}.traz input{width:22px;height:22px;accent-color:var(--lima)}
+.prueba :focus-visible{outline-color:#fff}
+.carta{background:#fff;color:var(--tinta);padding:clamp(22px,3vw,38px);border-radius:4px;box-shadow:-16px 18px 0 #0a231c}
+.carta header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+.cuenta{font-size:clamp(25px,2.6vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:12px 0 8px}
+.carta h4{margin:20px 0 2px;font-size:15px;color:#51635c;font-weight:600}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #d9e0dc;font-weight:600;line-height:1.25}
+.pl span{flex:none;max-width:48%;font-size:14px;font-weight:700;text-align:right;color:#17734a}
+.pl.no b{color:#6d7b75;text-decoration:line-through;text-decoration-thickness:1px}.pl b{font-weight:600}.pl.no span{color:#b03a20}.pl.tr span{color:#8a5a08}
+.nota{font-size:14px;color:#51635c;margin-top:16px}
+
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.5vw,52px);margin-top:52px}
+.paso{display:flex;flex-direction:column}.paso p{margin-top:10px;margin-bottom:28px}
+.vent{margin-top:auto;height:470px;overflow:hidden;border-radius:8px;display:flex;justify-content:center;padding-top:36px}
+.vent .tel{width:min(270px,82%);height:max-content;flex:none}
+.v1{background:var(--tomate)}.v2{background:var(--menta)}.v3{background:var(--bosque)}
+
+.modos{display:grid;grid-template-columns:1fr 1fr}
+.modos>div{padding:clamp(44px,6vw,88px) max(5vw,18px)}.modos>div:first-child{background:var(--menta);padding-left:max(5vw,18px,calc((100vw - 1200px)/2))}.modos>div:last-child{background:var(--lima);padding-right:max(5vw,18px,calc((100vw - 1200px)/2))}
+.modos h2{font-size:clamp(30px,3.6vw,44px)}.modos p{font-size:19px;margin-top:16px;max-width:27em}
+
+.dudas{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,88px);margin-top:44px}.dudas p{margin-top:8px;color:#3b4d46}
+.fin{background:var(--tomate);color:#fff}
+.fin p{font-size:20px;margin:20px 0 34px;max-width:34em}
+.correo{display:block;font-size:clamp(21px,5.2vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1.1;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.fin .acts{margin-top:34px}.fin .btn{background:#fff;color:#8e2f1a;border-color:#fff}.fin .btn:hover{background:#fbe6df}.fin .btn.b{background:none;color:#fff}.fin .btn.b:hover{background:#ffffff1f}.fin :focus-visible{outline-color:#fff}
+footer{background:var(--bosque);color:#fff;padding:34px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}footer .marca{margin-right:auto}footer a:not(.marca){padding:8px 0}
+
+@media(max-width:900px){
+ nav a.m{display:none}
+ .hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.txt{padding:26px 0 16px}.txt p{margin:18px 0 24px;font-size:18px}
+ .mesa{height:430px}.mesa>svg{width:720px;height:720px;top:62%}.mesa .tel{width:262px;top:36px;margin-left:-76px}.atril{width:134px;padding:12px 12px 10px;font-size:13px;bottom:52px}
+ .dos,.modos,.dudas{grid-template-columns:minmax(0,1fr)}
+ .modos>div:first-child,.modos>div:last-child{padding-inline:max(5vw,18px)}
+ .pasos{grid-template-columns:minmax(0,1fr);gap:56px}.vent{height:430px}
+}
+@media(max-width:480px){.acts .btn{width:100%;justify-content:center}.alg{grid-template-columns:repeat(3,minmax(0,1fr))}.alg button{font-size:13px}.carta{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><path d="M11.5 16.4l3.1 3.1 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>menú<i>seguro</i></span></a><a class="btn s" href="#contacto">Me interesa</a></div></header>
-<main>
-<div class="w hero">
- <div>
-  <h1>Tu menú con alérgenos, en <i>un solo QR</i></h1>
-  <p class="lead">Marcas los platos, imprimes el cartel una vez y cada cliente ve en su móvil qué puede comer.</p>
-  <div class="acts"><a class="btn" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">Quiero probarlo en mi restaurante</a><a class="btn g" href="restaurante/">Probar la app</a></div>
- </div>
- <div class="phone" aria-label="Ejemplo de lo que ve el cliente">
-  <h3>Menú de hoy</h3><small>Ejemplo · perfil: alergia al gluten y a los lácteos</small>
-  <div class="dish">Ensalada de tomate y ventresca<em class="ok">Apto</em></div>
-  <div class="dish">Crema de calabaza<em class="no">Lácteos</em></div>
-  <div class="dish">Merluza a la plancha<em class="ok">Apto</em></div>
-  <div class="dish">Pollo al horno con patatas<em class="tr">Trazas: gluten</em></div>
-  <div class="dish">Tarta de queso<em class="no">Gluten, lácteos</em></div>
+<div class="hero">
+ <nav aria-label="Principal"><a class="marca" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><path d="M11.5 16.4l3.1 3.1 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>menú<i>seguro</i></span></a><a class="m" href="#prueba">Pruébalo</a><a class="m" href="#como">Cómo funciona</a><a class="m" href="#dudas">Dudas</a><a href="#contacto">Contacto</a></nav>
+ <div class="in" id="inicio">
+  <div class="txt">
+   <h1>Tus clientes con alergias sabrán qué pedir</h1>
+   <p>Marcas los alérgenos de tus platos y pones un QR en la mesa. Cada persona ve en su móvil qué puede comer de tu menú.</p>
+   <div class="acts"><a class="btn" href="#contacto">Lo quiero en mi restaurante</a><a class="btn b" href="#prueba">Probar un menú</a></div>
+  </div>
+  <div class="mesa">
+   <svg viewBox="0 0 900 900" aria-hidden="true">
+    <defs><linearGradient id="g" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6efe6"/></linearGradient><linearGradient id="a" x1="1" x2="0"><stop stop-color="#f4f8f5"/><stop offset="1" stop-color="#a9bbb2"/></linearGradient></defs>
+    <circle cx="452" cy="484" r="352" fill="#12352b" opacity=".18"/><circle cx="475" cy="455" r="352" fill="url(#g)"/><circle cx="475" cy="455" r="258" fill="#dfe9e0"/><circle cx="479" cy="451" r="252" fill="#fbfdfb"/>
+    <g transform="translate(26 0)"><path transform="translate(-14 18)" opacity=".18" fill="#12352b" d="M74 217a7 7 0 0 1 14 0V320h15V217a7 7 0 0 1 14 0V320h15V217a7 7 0 0 1 14 0V336c0 30-10 44-22 52V706a14 14 0 0 1-28 0V388c-12-8-22-22-22-52z"/><path fill="url(#a)" d="M74 217a7 7 0 0 1 14 0V320h15V217a7 7 0 0 1 14 0V320h15V217a7 7 0 0 1 14 0V336c0 30-10 44-22 52V706a14 14 0 0 1-28 0V388c-12-8-22-22-22-52z"/></g>
+   </svg>
+   <div class="atril"><svg viewBox="0 0 29 29" role="img" aria-label="Código QR que abre el menú de ejemplo"><path fill="#12352b" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM11 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM28 12h1v1h-1zM3 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM0 19h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM7 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1z" shape-rendering="crispEdges"/></svg>Escanéalo y prueba el menú</div>
+   <div class="tel"><img src="portada/cliente.webp" width="780" height="1688" alt="La app en el móvil de un cliente con alergia al gluten: cinco de los ocho platos del menú son para él"></div>
+  </div>
  </div>
 </div>
-<section class="alt"><div class="w">
- <h2>Cómo funciona</h2>
- <div class="grid">
-  <div class="card"><span class="num">1</span><h3>Marcas tus platos</h3><p>Añades cada plato con sus alérgenos y trazas. Sirve para menú del día o para carta fija.</p></div>
-  <div class="card"><span class="num">2</span><h3>Imprimes el QR</h3><p>Es siempre el mismo. Lo pones en las mesas o en la entrada y no hay que volver a imprimirlo.</p></div>
-  <div class="card"><span class="num">3</span><h3>El cliente escanea</h3><p>Elige sus alergias y ve qué platos puede tomar. Se abre en el navegador, sin instalar nada.</p></div>
+
+<main>
+<section class="band prueba" id="prueba"><div class="in dos">
+ <div>
+  <h2>Ponte en el sitio de tu cliente</h2>
+  <p class="lead">Toca una o varias alergias y mira qué le queda del menú.</p>
+  <div class="alg" id="alg" role="group" aria-label="Alergias"></div>
+  <label class="traz"><input type="checkbox" id="trazas" checked>Tampoco puede tomar trazas</label>
+ </div>
+ <div class="carta">
+  <header><span>Menú del día</span><span>13,50 €</span></header>
+  <p class="cuenta" id="cuenta" aria-live="polite"></p>
+  <div id="platos"></div>
+  <p class="nota">Menú de ejemplo. En el tuyo salen tus platos.</p>
  </div>
 </div></section>
-<section><div class="w">
- <h2>Pensado para el ritmo de un bar</h2>
- <div class="grid">
-  <div class="card"><h3>Cambios al momento</h3><p>Si se acaba un plato o cambias un ingrediente, lo actualizas y el cliente ve la versión nueva.</p></div>
-  <div class="card"><h3>Menos preguntas repetidas</h3><p>El cliente llega a la comanda sabiendo qué platos mirar y qué tiene que confirmar contigo.</p></div>
-  <div class="card"><h3>Sin dar nada por hecho</h3><p>Los platos que aún no has revisado salen aparte, marcados como «Sin revisar».</p></div>
+
+<section class="band" id="como"><div class="in">
+ <h2>De tu cocina a su mesa</h2>
+ <div class="pasos">
+  <div class="paso"><h3>Marcas cada plato</h3><p>Tocas los alérgenos que lleva y los que puede tener en trazas. Se publica solo, desde tu móvil.</p><div class="vent v1"><div class="tel"><img loading="lazy" src="portada/cocina.webp" width="780" height="1688" alt="Pantalla de cocina: merluza a la romana con gluten, huevo y pescado marcados"></div></div></div>
+  <div class="paso"><h3>Imprimes el cartel una vez</h3><p>El QR es siempre el mismo. Cambias el menú y el cartel de la mesa sigue sirviendo.</p><div class="vent v2"><div class="tel"><img loading="lazy" src="portada/cartel.webp" width="780" height="1688" alt="Cartel del menú del día listo para imprimir"></div></div></div>
+  <div class="paso"><h3>Tu cliente lo escanea</h3><p>Crea su perfil una vez y ve sus platos, sin instalar nada. Desde ahí también avisa al camarero.</p><div class="vent v3"><div class="tel"><img loading="lazy" src="portada/cliente.webp" width="780" height="1688" alt="Menú filtrado para un cliente con alergia al gluten"></div></div></div>
  </div>
- <h2 style="margin-top:56px">Los 14 alérgenos de declaración obligatoria</h2>
- <p>Los que recoge el Reglamento (UE) 1169/2011.</p>
- <ul class="chips"><li>Gluten</li><li>Crustáceos</li><li>Huevo</li><li>Pescado</li><li>Cacahuetes</li><li>Soja</li><li>Lácteos</li><li>Frutos de cáscara</li><li>Apio</li><li>Mostaza</li><li>Sésamo</li><li>Sulfitos</li><li>Altramuces</li><li>Moluscos</li></ul>
 </div></section>
-<section class="alt"><div class="w">
- <h2>Preguntas habituales</h2>
- <details><summary>¿Necesito un ordenador o una tablet?</summary><p>No hace falta: puedes llevarlo todo desde el móvil.</p></details>
- <details><summary>¿Sirve si cambio el menú cada día?</summary><p>Sí. Eliges «menú del día» y el QR abre siempre lo que tengas publicado.</p></details>
- <details><summary>¿Y si tengo carta fija?</summary><p>También. Puedes crear tus propias secciones: entrantes, carnes, pescados, pizzas…</p></details>
- <details><summary>¿Sustituye a preguntar al personal?</summary><p>No. La información la declara el restaurante y el cliente debe confirmarla con el personal, sobre todo en alergias graves.</p></details>
+
+<section class="modos" aria-label="Tipos de restaurante">
+ <div><h2>Si cambias de menú cada día</h2><p>Guardas tus platos con sus alérgenos y cada mañana eliges los de hoy. Si repites un plato, la app te pide revisarlo otra vez.</p></div>
+ <div><h2>Si tienes carta fija</h2><p>La marcas una vez, con tus propias secciones: carnes, pescados, pizzas. Solo vuelves a entrar cuando cambia algo.</p></div>
+</section>
+
+<section class="band" id="dudas"><div class="in">
+ <h2>Lo que nos vas a preguntar</h2>
+ <div class="dudas">
+  <div><h3>¿Estoy obligado a informar de los alérgenos?</h3><p>Sí. El Reglamento (UE) 1169/2011 y el Real Decreto 126/2015 obligan a bares y restaurantes a informar de 14 alérgenos. Son los que marcas en la app.</p></div>
+  <div><h3>¿Quién responde de lo que se publica?</h3><p>El restaurante, igual que con una carta en papel. La app recuerda al cliente que confirme con el personal antes de pedir.</p></div>
+  <div><h3>¿Y si un plato no está revisado?</h3><p>El cliente lo ve aparte, como «Sin revisar», con el aviso de que pregunte. Nunca aparece como apto.</p></div>
+  <div><h3>¿Necesito comprar algo?</h3><p>No hace falta ningún aparato. Lo llevas desde el móvil, la tablet o el ordenador que ya tienes.</p></div>
+ </div>
 </div></section>
-<section class="cta" id="contacto"><div class="w">
- <h2>¿Te interesa para tu restaurante?</h2>
- <p>Escríbenos con el nombre de tu local y te enseñamos cómo quedaría con tus platos.</p>
- <div class="acts" style="justify-content:center"><a class="btn" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">Escribir un correo</a></div>
- <p class="mail"><a href="mailto:menuseguro20206@gmail.com">menuseguro20206@gmail.com</a></p>
+
+<section class="band fin" id="contacto"><div class="in">
+ <h2>¿Lo vemos con tu menú?</h2>
+ <p>Escríbenos con el nombre de tu restaurante y te enseñamos cómo quedaría.</p>
+ <a class="correo" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">menuseguro20206<wbr>@gmail.com</a>
+ <div class="acts"><a class="btn" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">Escribir un correo</a><button class="btn b" id="copiar" type="button">Copiar la dirección</button></div>
 </div></section>
 </main>
-<footer><div class="w"><a href="restaurante/">Entrar como restaurante</a> · <a href="alergias/">App para clientes</a> · <a href="condiciones/">Aviso legal y privacidad</a></div></footer>
+<footer><div class="in"><a class="marca" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><path d="M11.5 16.4l3.1 3.1 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>menú<i>seguro</i></span></a><a href="restaurante/">Entrar como restaurante</a><a href="alergias/">App para clientes</a><a href="condiciones/">Aviso legal y privacidad</a></div></footer>
+
+<script src="comun/alergenos.js?v=7"></script>
+<script>
+{
+ // [nombre, sección, contiene, trazas]: los mismos platos de ejemplo que la app
+ const MENU=[
+  ['Lentejas estofadas con chorizo','Primeros',['apio'],['gluten']],
+  ['Ensalada de la casa con ventresca','Primeros',['pescado','huevo'],['mostaza']],
+  ['Crema de calabaza asada','Primeros',['lacteos','apio'],[]],
+  ['Merluza a la romana','Segundos',['pescado','gluten','huevo'],['crust','moluscos']],
+  ['Secreto ibérico con pimientos','Segundos',[],['sulfitos']],
+  ['Flan de huevo casero','Postres',['huevo','lacteos'],[]],
+  ['Fruta de temporada','Postres',[],[]],
+  ['Tarta de queso con nueces','Postres',['lacteos','huevo','gluten','frutos'],['cacahuete']]];
+ const $=i=>document.getElementById(i), sel=new Set(['gluten']);
+ $('alg').innerHTML=ALG.map(a=>`<button type="button" id="a-${a.k}" data-k="${a.k}">${icon(a.k)}${a.n}</button>`).join('');
+ const pinta=()=>{
+  const tz=$('trazas').checked; let ok=0, sec='', h='';
+  document.querySelectorAll('#alg button').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.k)));
+  for(const [n,s,c,t] of MENU){
+   const cc=c.filter(k=>sel.has(k)), tt=t.filter(k=>sel.has(k));
+   const no=cc.length||(tz&&tt.length); if(!no) ok++;
+   const m=cc.length?'Lleva '+listNames(cc):tt.length?'Trazas de '+listNames(tt):'Puede pedirlo';
+   if(s!==sec) h+=`<h4>${sec=s}</h4>`;
+   h+=`<div class="pl ${no?'no':tt.length?'tr':''}"><b>${n}</b><span>${m}</span></div>`;
+  }
+  $('platos').innerHTML=h;
+  $('cuenta').textContent=!sel.size?'Sin alergias, los 8 platos':ok?`Puede pedir ${ok} de ${MENU.length} platos`:'Hoy no hay platos para esta combinación';
+ };
+ $('alg').onclick=e=>{const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k; sel.has(k)?sel.delete(k):sel.add(k); pinta()};
+ $('trazas').onchange=pinta; pinta();
+ $('copiar').onclick=async e=>{const b=e.currentTarget; try{await navigator.clipboard.writeText('menuseguro20206@gmail.com'); b.textContent='Dirección copiada'}catch{b.textContent='Cópiala de arriba'} setTimeout(()=>b.textContent='Copiar la dirección',2500)};
+}
+</script>
 </body>
 </html>

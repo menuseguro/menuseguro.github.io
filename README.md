@@ -19,6 +19,7 @@ comun/datos.js           Base de datos (Supabase o modo demo local)
 comun/alergenos.js       Los 14 alérgenos oficiales, iconos y utilidades
 supabase/esquema.sql     Tablas y reglas de seguridad para Supabase
 index.html               Página de presentación para restaurantes
+portada/                 Capturas de la página de presentación e imagen para WhatsApp (vista.jpg)
 ```
 
 No hay que compilar nada: son archivos HTML/JS que se sirven tal cual.
