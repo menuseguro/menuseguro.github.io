@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AlergiaZero">
+<meta name="apple-mobile-web-app-title" content="ZeroAlergias">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>AlergiaZero</title>
+<title>ZeroAlergias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -391,7 +391,7 @@ const CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const BANG  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v8"/><path d="M12 18.5h.01" stroke-width="3.2"/></svg>';
 const CHEV  = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
 const SMALLCK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-const brandHtml = () => `<a class="brand" href="#" onclick="event.preventDefault();home()">${LOGO}<span class="word">Alergia<i>Zero</i></span></a>${DB.mode==='demo'?'<span class="demo" title="Sin base de datos conectada: todo se guarda solo en este navegador">demo</span>':''}`;
+const brandHtml = () => `<a class="brand" href="#" onclick="event.preventDefault();home()">${LOGO}<span class="word">Zero<i>Alergias</i></span></a>${DB.mode==='demo'?'<span class="demo" title="Sin base de datos conectada: todo se guarda solo en este navegador">demo</span>':''}`;
 
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600) }
 const theme = t => { document.body.style.background = t==='dark' ? 'var(--forest)' : 'var(--cream)'; document.querySelector('meta[name=theme-color]').content = t==='dark' ? '#12352b' : '#f5f1e8' };
@@ -481,6 +481,7 @@ function onboarding(dir='in'){
         <button class="btn lime block" onclick="step=1;onboarding()">Crear mi perfil · 30 segundos</button>
         <button class="btn ghost block" style="color:var(--mint);margin-top:8px" onclick="loginView()">Ya tengo cuenta</button>
         <button class="btn ghost block" id="tryBtn" style="color:rgba(245,241,232,.55);font-size:14.5px" onclick="tryClient(this)">Probar sin cuenta, con un perfil de ejemplo</button>
+        <p style="margin:10px 0 0;text-align:center;font-size:13px;line-height:1.45;color:rgba(245,241,232,.75)">ZeroAlergias es solo un nombre: <b>no garantiza que un plato no lleve alérgenos</b>. Confirma siempre con el personal.</p>
       </div></div>`;
     stagger(root.querySelector('.welcome'));
     return;
@@ -688,7 +689,7 @@ function guestMenu(quiet){
       <p class="rhint">El restaurante todavía no ha confirmado los alérgenos de ${unr.length===1?'este plato':'estos platos'}. Pregunta al personal antes de pedir${unr.length===1?'lo':'los'}.</p>
       ${unr.map(d=>{ const al=dishAlgs(d); return `<article class="gc rev" style="--i:${i++}"><span class="revtag">Sin revisar</span><b>${esc(d.name)}</b>${al.length?`<div class="agl">${al.map(agChip).join('')}</div>`:''}</article>` }).join('')}</section>`:''}</div>
     <div id="rbox"></div>
-    <div class="disc"><span>ⓘ</span><span>Esta información la declara el restaurante. Si tienes alguna alergia, coméntalo con el personal antes de pedir. Solo se indican los 14 alérgenos oficiales. <a href="${TERMS_URL}#clientes" target="_blank" rel="noopener">Aviso legal</a></span></div>
+    <div class="disc"><span>ⓘ</span><span>ZeroAlergias es solo un nombre: <b>no garantiza que un plato no lleve alérgenos</b>. Esta información la declara el restaurante. Si tienes alguna alergia, coméntalo con el personal antes de pedir. Solo se indican los 14 alérgenos oficiales. <a href="${TERMS_URL}#clientes" target="_blank" rel="noopener">Aviso legal</a></span></div>
     <div style="height:110px"></div>
     <div class="gfoot"><button class="btn forest" onclick="step=1;onboarding()">${CHECK}<span>¿Qué puedo comer yo?</span></button></div>`;
   if(quiet) root.querySelectorAll('.gc, .gfoot').forEach(e=>e.style.animation='none');
@@ -847,7 +848,7 @@ function results(quiet){
     ${tot?`<div class="seg" id="seg"><span class="knob" id="knob"></span><button data-f="mine" class="${filter==='mine'?'on':''}">Para mí · ${yes}</button><button data-f="all" class="${filter==='all'?'on':''}">${carta?'Toda la carta':'Todo el menú'} · ${tot}</button></div>`:''}
     <div id="list"></div>
     <div id="rbox"></div>
-    <div class="disc"><span>ⓘ</span><span>Esta información la declara el restaurante. Antes de pedir, coméntalo con el personal: puedes enseñarles tu tarjeta de alergias. Solo se tienen en cuenta los 14 alérgenos oficiales. <a href="${TERMS_URL}#clientes" target="_blank" rel="noopener">Aviso legal</a></span></div>
+    <div class="disc"><span>ⓘ</span><span>ZeroAlergias es solo un nombre: <b>no garantiza que un plato no lleve alérgenos</b>. Esta información la declara el restaurante. Antes de pedir, coméntalo con el personal: puedes enseñarles tu tarjeta de alergias. Solo se tienen en cuenta los 14 alérgenos oficiales. <a href="${TERMS_URL}#clientes" target="_blank" rel="noopener">Aviso legal</a></span></div>
     <div style="height:110px"></div>
     <button class="btn forest fab" onclick="waiter()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h4"/><circle cx="16.5" cy="12" r="1.8"/></svg><span>Enseñar al camarero</span></button>`;
   if(quiet) root.querySelectorAll('.meter i, .dc, .fab').forEach(e=>e.style.animation='none');

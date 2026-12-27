@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Configuración de AlergiaZero
+   Configuración de ZeroAlergias
    --------------------------------------------------------------------------
    Pega aquí los datos de tu proyecto de Supabase
    (Supabase → Project Settings → API → "Project URL" y "anon public").

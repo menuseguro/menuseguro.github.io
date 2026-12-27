@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AlergiaZero · capa de datos
+   ZeroAlergias · capa de datos
    --------------------------------------------------------------------------
    Las dos apps hablan solo con este archivo. Hay dos "motores":
      · Supabase (base de datos y cuentas reales), si config.js tiene datos.

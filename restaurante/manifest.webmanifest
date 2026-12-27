@@ -1,6 +1,6 @@
 {
-  "name": "AlergiaZero · cocina",
-  "short_name": "AZ Cocina",
+  "name": "ZeroAlergias · cocina",
+  "short_name": "ZA Cocina",
   "description": "Marca cada día los alérgenos de tu menú y genera el QR para tus clientes.",
   "id": "./",
   "start_url": "./",
