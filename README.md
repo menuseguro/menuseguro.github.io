@@ -51,6 +51,7 @@ y abre <http://localhost:8765/restaurante/>.
    Para que funcione **«Probar sin cuenta»** (restaurante y alérgico), activa **Authentication → Sign In / Providers → Allow anonymous sign-ins**.
    Mientras pruebas, puedes desactivar **Authentication → Providers → Email → Confirm email** para no tener que confirmar cada cuenta por correo.
    Si ya habías ejecutado el esquema antes, ejecuta también [`supabase/actualizacion-3.sql`](supabase/actualizacion-3.sql) (permite borrar la cuenta entera, correo incluido, desde las apps) y [`supabase/actualizacion-4.sql`](supabase/actualizacion-4.sql) (tipo de restaurante: menú del día o carta fija, y secciones propias de la carta) y [`supabase/actualizacion-5.sql`](supabase/actualizacion-5.sql) y [`supabase/actualizacion-6.sql`](supabase/actualizacion-6.sql) (valoraciones y nota desde la primera; hasta que se ejecute, las apps no enseñan ninguna nota).
+   Para **«Continuar con Google»** (opcional): activa **Authentication → Sign In / Providers → Google** con un cliente OAuth de Google Cloud, y añade `https://TU-USUARIO.github.io/**` en **URL Configuration → Redirect URLs**. El botón sale solo cuando está activado.
 5. Rellena en [`comun/config.js`](comun/config.js) `RESPONSABLE`, `NIF`, `DOMICILIO` y `CONTACTO`: salen en el aviso legal y la privacidad. Mientras estén vacíos, la página de condiciones los marca en rojo como pendientes.
 
 ### 2. Publicar la web (GitHub Pages, gratis)

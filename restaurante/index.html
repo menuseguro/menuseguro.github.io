@@ -18,10 +18,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=12"></script>
-<script src="../comun/alergenos.js?v=12"></script>
-<script src="../comun/valoraciones.js?v=12"></script>
-<script src="../comun/datos.js?v=12"></script>
+<script src="../comun/config.js?v=13"></script>
+<script src="../comun/alergenos.js?v=13"></script>
+<script src="../comun/valoraciones.js?v=13"></script>
+<script src="../comun/datos.js?v=13"></script>
 <style>
 :root{
   --paper:#f3eee4; --paper-2:#ebe4d6; --card:#fffdf8; --ink:#221d17; --ink-2:#5c5347; --ink-3:#8f8576;
@@ -85,6 +85,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:28px;let
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;transition:transform .15s var(--ease), background .2s, box-shadow .2s}
 .btn:hover{background:#fff;box-shadow:0 2px 0 var(--line-2)}
 .btn:active{transform:scale(.97)}
+.gbtn{width:100%;padding:14px;background:#fff} .gwrap .or{margin-top:14px}
 .btn.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn.dark:hover{background:#000;box-shadow:0 6px 18px -6px rgba(34,29,23,.5)}
 .btn.red{background:var(--tomato);border-color:var(--tomato);color:#fff}
@@ -561,6 +562,7 @@ function viewEntrar(){
             <button type="button" class="${signup?'on':''}" onclick="authMode='alta';go('entrar')">Crear cuenta</button>
             <button type="button" class="${signup?'':'on'}" onclick="authMode='login';go('entrar')">Ya tengo cuenta</button>
           </div>
+          ${googleHtml('<div class="or"><span>o con tu correo</span></div>')}
           <div class="field"><label for="em">Correo electrónico</label><input id="em" type="email" autocomplete="email" placeholder="cocina@turestaurante.es" required></div>
           <div class="field"><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="${signup?'new-password':'current-password'}" placeholder="${signup?'Mínimo 6 caracteres':''}" required minlength="6"></div>
           ${signup?termsHtml():''}
@@ -574,6 +576,7 @@ function viewEntrar(){
       ${orbitHtml()}
     </section>`;
   document.getElementById('try').onclick = tryWithoutAccount;
+  bindGoogle(DB,{fail:toast});   // las condiciones se aceptan después, al dar de alta el restaurante
   document.getElementById('authForm').onsubmit = async e => {
     e.preventDefault();
     const em=document.getElementById('em').value.trim(), pw=document.getElementById('pw').value, err=document.getElementById('err'), btn=document.getElementById('authGo');
@@ -1135,6 +1138,7 @@ async function boot(){
   go('cargando');
   try{
     const s = await DB.session();
+    if(AUTH_RETURN && !boot.done){ boot.done=true; const back=takeBack(); history.replaceState(null,'',location.pathname); if(AUTH_RETURN.error) toast(authErrorText(back)) }
     if(!s) return go('entrar');
     user = s.user;
     R = await DB.myRestaurant();
