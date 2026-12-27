@@ -1,5 +1,95 @@
 <!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=restaurante/">
-<title>MenúSeguro</title>
-<a href="restaurante/">Ir a MenúSeguro Restaurantes</a>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3eee4">
+<title>menúseguro · Tu menú con alérgenos, en un QR</title>
+<meta name="description" content="Marca los alérgenos de tus platos e imprime un QR fijo. Tus clientes ven al momento qué pueden comer.">
+<link rel="icon" type="image/png" href="restaurante/iconos/icono-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eee4;--paper2:#ebe4d6;--card:#fffdf8;--ink:#221d17;--ink2:#5c5347;--line:#e0d7c6;--tomato:#c4472b;--tomato-ink:#8e2f1a;--soft:#f8e1d8;--olive:#56663a;--osoft:#e6ead8;--ochre:#8a5a08;--csoft:#f7ebcf;--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font:600 22px var(--serif)}.brand i{font-weight:400;color:var(--tomato)}.logo{width:30px;height:30px;color:var(--tomato)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px}
+h1{font-size:clamp(40px,7vw,68px)}h1 i{color:var(--tomato);font-weight:400}h2{font-size:clamp(30px,4.5vw,42px)}h3{font-size:22px}p{margin:0 0 14px;color:var(--ink2)}
+.btn{display:inline-block;background:var(--tomato);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px}.btn:hover{background:var(--tomato-ink)}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.g:hover{background:var(--paper2)}
+.btn.s{padding:9px 16px;font-size:15px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:40px;padding-bottom:72px}
+.lead{font-size:20px;max-width:34ch}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.phone{justify-self:center;width:100%;max-width:310px;background:var(--card);border:9px solid var(--ink);border-radius:40px;padding:22px 16px;box-shadow:0 30px 60px -30px rgba(60,40,10,.5)}
+.phone small{display:block;color:var(--ink2);margin-bottom:12px}
+.dish{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:11px 0;line-height:1.3;font-weight:600;font-size:15px}
+.dish em{font-style:normal;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.ok{background:var(--osoft);color:var(--olive)}.no{background:var(--soft);color:var(--tomato-ink)}.tr{background:var(--csoft);color:var(--ochre)}
+section{padding:68px 0}.alt{background:var(--paper2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.card p{margin:0}
+.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 18px var(--serif);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0;list-style:none}.chips li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px}summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0}
+.cta{background:var(--ink);color:var(--paper);text-align:center}.cta p{color:#d9d0bf;max-width:48ch;margin-inline:auto}.cta .mail{margin:18px auto 0;word-break:break-all}.cta a:not(.btn){color:var(--paper)}
+footer{padding:28px 0;font-size:14px;color:var(--ink2)}footer a{color:inherit}
+@media(max-width:780px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:20px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><path d="M11.5 16.4l3.1 3.1 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>menú<i>seguro</i></span></a><a class="btn s" href="#contacto">Me interesa</a></div></header>
+<main>
+<div class="w hero">
+ <div>
+  <h1>Tu menú con alérgenos, en <i>un solo QR</i></h1>
+  <p class="lead">Marcas los platos, imprimes el cartel una vez y cada cliente ve en su móvil qué puede comer.</p>
+  <div class="acts"><a class="btn" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">Quiero probarlo en mi restaurante</a><a class="btn g" href="restaurante/">Probar la app</a></div>
+ </div>
+ <div class="phone" aria-label="Ejemplo de lo que ve el cliente">
+  <h3>Menú de hoy</h3><small>Ejemplo · perfil: alergia al gluten y a los lácteos</small>
+  <div class="dish">Ensalada de tomate y ventresca<em class="ok">Apto</em></div>
+  <div class="dish">Crema de calabaza<em class="no">Lácteos</em></div>
+  <div class="dish">Merluza a la plancha<em class="ok">Apto</em></div>
+  <div class="dish">Pollo al horno con patatas<em class="tr">Trazas: gluten</em></div>
+  <div class="dish">Tarta de queso<em class="no">Gluten, lácteos</em></div>
+ </div>
+</div>
+<section class="alt"><div class="w">
+ <h2>Cómo funciona</h2>
+ <div class="grid">
+  <div class="card"><span class="num">1</span><h3>Marcas tus platos</h3><p>Añades cada plato con sus alérgenos y trazas. Sirve para menú del día o para carta fija.</p></div>
+  <div class="card"><span class="num">2</span><h3>Imprimes el QR</h3><p>Es siempre el mismo. Lo pones en las mesas o en la entrada y no hay que volver a imprimirlo.</p></div>
+  <div class="card"><span class="num">3</span><h3>El cliente escanea</h3><p>Elige sus alergias y ve qué platos puede tomar. Se abre en el navegador, sin instalar nada.</p></div>
+ </div>
+</div></section>
+<section><div class="w">
+ <h2>Pensado para el ritmo de un bar</h2>
+ <div class="grid">
+  <div class="card"><h3>Cambios al momento</h3><p>Si se acaba un plato o cambias un ingrediente, lo actualizas y el cliente ve la versión nueva.</p></div>
+  <div class="card"><h3>Menos preguntas repetidas</h3><p>El cliente llega a la comanda sabiendo qué platos mirar y qué tiene que confirmar contigo.</p></div>
+  <div class="card"><h3>Sin dar nada por hecho</h3><p>Los platos que aún no has revisado salen aparte, marcados como «Sin revisar».</p></div>
+ </div>
+ <h2 style="margin-top:56px">Los 14 alérgenos de declaración obligatoria</h2>
+ <p>Los que recoge el Reglamento (UE) 1169/2011.</p>
+ <ul class="chips"><li>Gluten</li><li>Crustáceos</li><li>Huevo</li><li>Pescado</li><li>Cacahuetes</li><li>Soja</li><li>Lácteos</li><li>Frutos de cáscara</li><li>Apio</li><li>Mostaza</li><li>Sésamo</li><li>Sulfitos</li><li>Altramuces</li><li>Moluscos</li></ul>
+</div></section>
+<section class="alt"><div class="w">
+ <h2>Preguntas habituales</h2>
+ <details><summary>¿Necesito un ordenador o una tablet?</summary><p>No hace falta: puedes llevarlo todo desde el móvil.</p></details>
+ <details><summary>¿Sirve si cambio el menú cada día?</summary><p>Sí. Eliges «menú del día» y el QR abre siempre lo que tengas publicado.</p></details>
+ <details><summary>¿Y si tengo carta fija?</summary><p>También. Puedes crear tus propias secciones: entrantes, carnes, pescados, pizzas…</p></details>
+ <details><summary>¿Sustituye a preguntar al personal?</summary><p>No. La información la declara el restaurante y el cliente debe confirmarla con el personal, sobre todo en alergias graves.</p></details>
+</div></section>
+<section class="cta" id="contacto"><div class="w">
+ <h2>¿Te interesa para tu restaurante?</h2>
+ <p>Escríbenos con el nombre de tu local y te enseñamos cómo quedaría con tus platos.</p>
+ <div class="acts" style="justify-content:center"><a class="btn" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">Escribir un correo</a></div>
+ <p class="mail"><a href="mailto:menuseguro20206@gmail.com">menuseguro20206@gmail.com</a></p>
+</div></section>
+</main>
+<footer><div class="w"><a href="restaurante/">Entrar como restaurante</a> · <a href="alergias/">App para clientes</a> · <a href="condiciones/">Aviso legal y privacidad</a></div></footer>
+</body>
+</html>
