@@ -338,6 +338,9 @@ a{color:inherit}
 .rtags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .rtags span{background:var(--ok-soft);color:#14613d;border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:600} .rtags span b{font-weight:500;opacity:.75;margin-left:4px}
 .rbox .btn{margin-top:20px} .rbox .fine,.rs .fine{font-size:13px;line-height:1.45;color:var(--ink-2);margin:14px 0 0}
+.trialn{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px;border:1.5px dashed var(--line-2);border-radius:18px}
+.trialn .ring{width:58px;height:58px} .trialn .ring b{font-size:22px} .trialn div b{display:block;font-weight:650} .trialn div span{display:block;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.rs .tnote{background:var(--warn-soft);color:#6d4a07;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;margin:14px 0 0} .rs .tnote button{border:0;background:none;padding:6px 0 0;font-weight:650;text-decoration:underline;text-underline-offset:3px;display:block}
 .rs{position:fixed;inset:0;z-index:55;background:rgba(10,28,22,.6);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both}
 .rs-card{position:relative;width:100%;max-width:560px;max-height:94dvh;overflow:auto;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));animation:rise .4s var(--ease) both}
 @media (min-width:600px){.rs{align-items:center}.rs-card{border-radius:28px}}
@@ -690,14 +693,18 @@ function renderRating(still){
   if(!RT){ c.innerHTML=b.innerHTML=''; return }
   const r=RT, has=r.avg!=null, st=still?' still':'';
   c.innerHTML = `<button class="rchip" onclick="document.getElementById('rbox').scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'})">${ringHtml(r.avg,'xs'+st)}${has?`<span class="sc">${fmtScore(r.avg)}<small>/10</small></span>`:''}<span class="tx"><b>${has?`Clientes: ${rateWord(r.avg).toLowerCase()}`:'Aún sin nota de clientes'}</b>${nDishes(r.dishes)} · ${r.n?nRatings(r.n):'sin valoraciones'}</span></button>`;
-  const falta=RATE_MIN-r.n, max=has?Math.max(...r.dist):0, tg=has?topTags(r):[];
+  const tr=trialOf(rid), falta=RATE_MIN-r.n, max=has?Math.max(...r.dist):0, tg=has?topTags(r):[];
   b.innerHTML = `<section class="rbox"><h3>${has?'Lo que opinan los clientes':'¿Qué tal has comido?'}</h3>
     <div class="rtop">${ringHtml(r.avg,st)}<div class="w"><b>${has?rateWord(r.avg):r.n?`Falta${falta===1?'':'n'} ${falta} para tener nota`:'Todavía nadie ha valorado'}</b><span>${r.n?nRatings(r.n):`La nota sale con ${RATE_MIN} valoraciones`}</span><span>${nDishes(r.dishes)}</span></div></div>
     ${has?`<div class="rdist" role="img" aria-label="${RATE_BANDS.map((l,i)=>`Notas de ${l}: ${r.dist[i]}`).join('. ')}">${RATE_BANDS.map((l,i)=>`<span>${l}</span><i><u style="width:${r.dist[i]/max*100}%"></u></i><span>${r.dist[i]}</span>`).join('')}</div>`:''}
     ${tg.length?`<div class="rtags">${tg.map(t=>`<span>${RATE_TAGS[t.k]}<b>${t.n}</b></span>`).join('')}</div>`:''}
-    <button class="btn ${mine?'line':'forest'} block" onclick="openRate()">${mine?`Tu nota es un ${mine.score} · Cambiar`:'Valorar este restaurante'}</button>
+    ${tr?`<div class="trialn">${ringHtml(tr.score,'still')}<div><b>Tu nota de prueba: ${rateWord(tr.score).toLowerCase()}</b><span>Solo la ves tú, en este móvil. No cuenta en la nota del restaurante.</span></div></div>`:''}
+    <button class="btn ${mine||tr?'line':'forest'} block" onclick="openRate(${tr?'true':''})">${mine?`Tu nota es un ${mine.score} · Cambiar`:tr?'Cambiar mi nota de prueba':'Valorar este restaurante'}</button>
     <p class="fine">La nota es la opinión de los clientes sobre su visita. No indica si un plato es seguro para ti.</p></section>`;
 }
+/* Sin cuenta se puede probar a valorar: esa nota se queda en este móvil y no cuenta en la nota pública */
+const trialOf = id => (!email && !mine && L.get('trial',{})[id]) || null;
+function setTrial(id,v){ const t=L.get('trial',{}); if(v) t[id]=v; else delete t[id]; L.set('trial',t) }
 let rateBack=null;
 function closeRate(){ const e=document.querySelector('.rs'); if(!e) return; e.remove(); document.body.style.overflow=''; removeEventListener('keydown',rateKey); if(rateBack&&rateBack.isConnected) rateBack.focus() }
 function rateKey(e){
@@ -718,15 +725,18 @@ function rateSheet(body){
   return e;
 }
 /* Para valorar hace falta una cuenta con correo: así cada persona cuenta una sola vez */
-async function openRate(){
+async function openRate(trial){
   let can; try{ can=await DB.canRate() }catch(e){ return toast(e.message) }
-  if(can==='none'){
+  if(can==='anon' && trial!=='correo') trial=true;   // «Probar sin cuenta»: directo a la nota de prueba
+  if(can==='ok') trial=false;
+  if(can==='none' && (!trial || trial==='correo')){
     rateSheet(`<h2>Valora con tu cuenta</h2><p class="fine" style="font-size:15px">Así cada persona pone una sola nota y nadie puede inflarla. El restaurante no ve quién la ha puesto.</p>
       <button class="btn forest block" style="margin-top:20px" onclick="closeRate();wantRate=true;loginView()">Ya tengo cuenta</button>
-      <button class="btn line block" style="margin-top:10px" onclick="closeRate();wantRate=true;step=1;onboarding()">Crear mi perfil</button>`);
+      <button class="btn line block" style="margin-top:10px" onclick="closeRate();wantRate=true;step=1;onboarding()">Crear mi perfil</button>
+      <button class="btn ghost block" style="margin-top:4px" onclick="openRate(true)">Probar sin cuenta</button>`);
     return;
   }
-  if(can==='anon'){
+  if(can==='anon' && !(trial===true)){
     const e=rateSheet(`<h2>Añade tu correo para valorar</h2><p class="fine" style="font-size:15px">Ahora usas la app sin cuenta. Con un correo, cada persona pone una sola nota. Tu perfil se queda como está.</p>
       <form novalidate><div class="field"><label for="rem">Correo electrónico</label><input id="rem" type="email" autocomplete="email"></div>
       <div class="field"><label for="rpw">Contraseña (mínimo 6 caracteres)</label><input id="rpw" type="password" autocomplete="new-password"></div>
@@ -741,27 +751,35 @@ async function openRate(){
     };
     return;
   }
-  let score=mine?mine.score:0; const tags=new Set(mine?mine.tags:[]);
+  const old = trial ? trialOf(rid) : mine || L.get('trial',{})[rid];   // al pasar a cuenta, se parte de la nota de prueba
+  let score=old?old.score:0; const tags=new Set(old?old.tags:[]);
   const e=rateSheet(`<h2>¿Qué tal en ${esc(scanned.name)}?</h2>
+    ${trial?`<div class="tnote"><b>Nota de prueba.</b> Se queda en este móvil y no cuenta en la nota del restaurante.<button onclick="openRate('correo')">Quiero que cuente</button></div>`:''}
     <div class="dial"><span id="rdial"></span><span id="rword" aria-live="polite"></span></div>
     <div class="nums" role="group" aria-label="Tu nota del 1 al 10">${Array.from({length:10},(_,i)=>`<button data-s="${i+1}">${i+1}</button>`).join('')}</div>
     <p class="q">¿Qué te ha gustado? <span>Opcional</span></p>
     <div class="tagp">${Object.entries(RATE_TAGS).map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('')}</div>
     <p class="ferr" role="alert" hidden></p>
     <button class="btn forest block" id="rgo" style="margin-top:24px"></button>
-    ${mine?'<button class="btn ghost block" id="rdel" style="color:var(--bad);margin-top:4px">Borrar mi nota</button>':''}
-    <p class="fine">Valora tu visita. Es anónima para el restaurante. Si has tenido una reacción alérgica, avisa al personal y llama al 112.</p>`);
+    ${(trial?old:mine)?'<button class="btn ghost block" id="rdel" style="color:var(--bad);margin-top:4px">Borrar mi nota</button>':''}
+    <p class="fine">${trial?'':'Valora tu visita. Es anónima para el restaurante. '}Si has tenido una reacción alérgica, avisa al personal y llama al 112.</p>`);
   const go=document.getElementById('rgo'), er=e.querySelector('.ferr');
   const paint=()=>{
     document.getElementById('rdial').innerHTML=ringHtml(score,'xl still');
     document.getElementById('rword').textContent=score?rateWord(score):'Toca un número';
     e.querySelectorAll('[data-s]').forEach(b=>{ const n=+b.dataset.s; b.classList.toggle('on',n===score); b.classList.toggle('in',n<score); b.setAttribute('aria-pressed',n===score) });
-    go.disabled=!score; go.textContent=score?`Publicar un ${score}`:'Elige una nota';
+    go.disabled=!score; go.textContent=score?`${trial?'Probar con':'Publicar'} un ${score}`:'Elige una nota';
   };
   e.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ score=+b.dataset.s; paint() });
   e.querySelectorAll('[data-t]').forEach(b=>{ const k=b.dataset.t, p=()=>{ b.classList.toggle('on',tags.has(k)); b.setAttribute('aria-pressed',tags.has(k)) }; p(); b.onclick=()=>{ tags.has(k)?tags.delete(k):tags.add(k); p() } });
   const run=async(fn,msg)=>{ go.disabled=true; er.hidden=true; try{ await fn(); closeRate(); toast(msg); await loadRating() }catch(x){ er.textContent=x.message; er.hidden=false; go.disabled=false } };
-  go.onclick=()=>run(()=>DB.rate(rid,{score,tags:[...tags]}), mine?'Nota cambiada':'¡Gracias por tu nota!');
+  if(trial){
+    const end=(v,m)=>{ setTrial(rid,v); closeRate(); toast(m); renderRating(true) };
+    go.onclick=()=>end({score,tags:[...tags]},'Nota de prueba guardada en este móvil');
+    const d=document.getElementById('rdel'); if(d) d.onclick=()=>end(null,'Nota de prueba borrada');
+    return paint();
+  }
+  go.onclick=()=>run(async()=>{ await DB.rate(rid,{score,tags:[...tags]}); setTrial(rid,null) }, mine?'Nota cambiada':'¡Gracias por tu nota!');
   const del=document.getElementById('rdel'); if(del) del.onclick=()=>run(()=>DB.unrate(rid),'Nota borrada');
   paint();
 }
@@ -922,14 +940,14 @@ function profile(){
 async function deleteProfile(skipAsk){
   if(!skipAsk && !confirm(`Se borrarán tu nombre, tus alergias${email?' y tu cuenta ('+email+')':''}. No se puede deshacer. ¿Borrar?`)) return;
   let r; try{ r=await DB.deleteAccount() }catch(e){ return toast('No se ha podido borrar: '+e.message) }
-  P=null; email=null; draft={name:'',allergens:[],traces:false}; L.del('draft');
+  P=null; email=null; draft={name:'',allergens:[],traces:false}; L.del('draft'); L.del('trial');
   if(rid) await loadRating();   // sus notas se han borrado con la cuenta
   toast(r.full ? 'Cuenta borrada' : 'Alergias borradas. Para borrar también tu correo, escríbenos');
   if(scanned) showMenu(); else { stopWatch(); clearHash(); boot() }
 }
 async function logout(){
   if(!confirm('¿Cerrar sesión en este móvil?')) return;
-  await DB.signOut(); P=null; email=null; mine=null; draft={name:'',allergens:[],traces:false}; L.del('draft'); if(scanned){ showMenu(); toast('Has cerrado sesión') } else { stopWatch(); clearHash(); boot() }
+  await DB.signOut(); P=null; email=null; mine=null; draft={name:'',allergens:[],traces:false}; L.del('draft'); L.del('trial'); if(scanned){ showMenu(); toast('Has cerrado sesión') } else { stopWatch(); clearHash(); boot() }
 }
 
 /* ---------- tarjeta para enseñar al camarero ---------- */
