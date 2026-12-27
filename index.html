@@ -129,8 +129,8 @@ footer{background:var(--bosque);color:#fff;padding:34px max(5vw,18px)}footer .in
 
 <section class="band fin" id="contacto"><div class="in">
  <div><h2>¿Cuándo nos pasamos?</h2><p>Escríbenos con el nombre de tu local, un teléfono y el mejor momento para ir.</p></div>
- <div><a class="correo" href="mailto:menuseguro20206@gmail.com?subject=Quiero%20una%20visita%20de%20men%C3%BAseguro&body=Nombre%20del%20local%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0AMejor%20momento%20para%20ir%3A%0A">menuseguro20206<wbr>@gmail.com</a>
- <div class="acts"><a class="btn" href="mailto:menuseguro20206@gmail.com?subject=Quiero%20una%20visita%20de%20men%C3%BAseguro&body=Nombre%20del%20local%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0AMejor%20momento%20para%20ir%3A%0A">Escribir un correo</a><button class="btn b" id="copiar" type="button">Copiar la dirección</button></div></div>
+ <div><a class="correo" href="mailto:menuseguro2026@gmail.com?subject=Quiero%20una%20visita%20de%20men%C3%BAseguro&body=Nombre%20del%20local%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0AMejor%20momento%20para%20ir%3A%0A">menuseguro2026<wbr>@gmail.com</a>
+ <div class="acts"><a class="btn" href="mailto:menuseguro2026@gmail.com?subject=Quiero%20una%20visita%20de%20men%C3%BAseguro&body=Nombre%20del%20local%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0AMejor%20momento%20para%20ir%3A%0A">Escribir un correo</a><button class="btn b" id="copiar" type="button">Copiar la dirección</button></div></div>
 </div></section>
 </main>
 <footer><div class="in"><a class="marca" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><path d="M11.5 16.4l3.1 3.1 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>menú<i>seguro</i></span></a><a href="condiciones/">Aviso legal y privacidad</a></div></footer>
@@ -141,7 +141,7 @@ footer{background:var(--bosque);color:#fff;padding:34px max(5vw,18px)}footer .in
  const T=$('tira'), mueve=d=>T.scrollBy({left:d*(T.firstElementChild.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  $('ant').onclick=()=>mueve(-1); $('sig').onclick=()=>mueve(1);
  T.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key]; if(d){e.preventDefault();mueve(d)}};
- $('copiar').onclick=async e=>{const b=e.currentTarget; try{await navigator.clipboard.writeText('menuseguro20206@gmail.com'); b.textContent='Dirección copiada'}catch{b.textContent='Cópiala de arriba'} setTimeout(()=>b.textContent='Copiar la dirección',2500)};
+ $('copiar').onclick=async e=>{const b=e.currentTarget; try{await navigator.clipboard.writeText('menuseguro2026@gmail.com'); b.textContent='Dirección copiada'}catch{b.textContent='Cópiala de arriba'} setTimeout(()=>b.textContent='Copiar la dirección',2500)};
 }
 </script>
 </body>
