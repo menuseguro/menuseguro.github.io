@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MenúSeguro · código común a la app del restaurante y a la de alérgicos.
+   AlergiaZero · código común a la app del restaurante y a la de alérgicos.
    Los 14 alérgenos de declaración obligatoria (Reglamento UE 1169/2011).
    ¡El orden importa! Cada alérgeno es un bit en el enlace del QR.
    ========================================================================== */

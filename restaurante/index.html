@@ -10,18 +10,18 @@
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MS Cocina">
+<meta name="apple-mobile-web-app-title" content="AZ Cocina">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>menúseguro · cocina</title>
+<title>AlergiaZero · cocina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=13"></script>
-<script src="../comun/alergenos.js?v=13"></script>
-<script src="../comun/valoraciones.js?v=13"></script>
-<script src="../comun/datos.js?v=13"></script>
+<script src="../comun/config.js?v=14"></script>
+<script src="../comun/alergenos.js?v=14"></script>
+<script src="../comun/valoraciones.js?v=14"></script>
+<script src="../comun/datos.js?v=14"></script>
 <style>
 :root{
   --paper:#f3eee4; --paper-2:#ebe4d6; --card:#fffdf8; --ink:#221d17; --ink-2:#5c5347; --ink-3:#8f8576;
@@ -356,7 +356,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:28px;let
 <body>
 <header class="top">
   <div class="in">
-    <a class="brand" href="#" onclick="event.preventDefault(); if(R) go('menu')">${LOGO}<span class="word">menú<i>seguro</i></span><span class="tag">cocina</span></a>
+    <a class="brand" href="#" onclick="event.preventDefault(); if(R) go('menu')">${LOGO}<span class="word">Alergia<i>Zero</i></span><span class="tag">cocina</span></a>
     <div class="sp"></div>
     <span class="demo" id="demo" hidden title="Sin base de datos conectada: los datos se guardan solo en este navegador">Modo demo</span>
     <div class="saved" id="saved"><i></i>Guardado</div>
@@ -688,7 +688,7 @@ function viewAlta(){
 function viewCondiciones(){
   app.innerHTML = `
     <section><div class="kicker">Antes de seguir</div><h1>Condiciones <em>de uso</em></h1>
-      <p class="lead">menúseguro es una herramienta: la información de alérgenos la pones tú.</p></section>
+      <p class="lead">AlergiaZero es una herramienta: la información de alérgenos la pones tú.</p></section>
     <div class="terms-box"><ul>
       <li>Eres responsable de que los alérgenos y trazas de cada plato sean correctos y estén al día.</li>
       <li>Revisa cada plato: los que no marques como revisados, tus clientes los verán como «Sin revisar».</li>

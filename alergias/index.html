@@ -10,17 +10,17 @@
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="menúseguro">
+<meta name="apple-mobile-web-app-title" content="AlergiaZero">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>menúseguro</title>
+<title>AlergiaZero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=13"></script>
-<script src="../comun/alergenos.js?v=13"></script>
-<script src="../comun/valoraciones.js?v=13"></script>
-<script src="../comun/datos.js?v=13"></script>
+<script src="../comun/config.js?v=14"></script>
+<script src="../comun/alergenos.js?v=14"></script>
+<script src="../comun/valoraciones.js?v=14"></script>
+<script src="../comun/datos.js?v=14"></script>
 <style>
 :root{
   --forest:#12352b; --forest-2:#1b4a3c; --forest-3:#2a6150; --mint:#bfe8cf; --lime:#d9f26b;
@@ -391,7 +391,7 @@ const CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const BANG  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v8"/><path d="M12 18.5h.01" stroke-width="3.2"/></svg>';
 const CHEV  = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
 const SMALLCK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-const brandHtml = () => `<a class="brand" href="#" onclick="event.preventDefault();home()">${LOGO}<span class="word">menú<i>seguro</i></span></a>${DB.mode==='demo'?'<span class="demo" title="Sin base de datos conectada: todo se guarda solo en este navegador">demo</span>':''}`;
+const brandHtml = () => `<a class="brand" href="#" onclick="event.preventDefault();home()">${LOGO}<span class="word">Alergia<i>Zero</i></span></a>${DB.mode==='demo'?'<span class="demo" title="Sin base de datos conectada: todo se guarda solo en este navegador">demo</span>':''}`;
 
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600) }
 const theme = t => { document.body.style.background = t==='dark' ? 'var(--forest)' : 'var(--cream)'; document.querySelector('meta[name=theme-color]').content = t==='dark' ? '#12352b' : '#f5f1e8' };

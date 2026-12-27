@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MenúSeguro · valoraciones: cómo atiende el restaurante las alergias (nota sobre 10)
+   AlergiaZero · valoraciones: cómo atiende el restaurante las alergias (nota sobre 10)
    No es una nota general del sitio (comida, precio, ambiente): para eso ya está Google.
    Lo que comparten la app del cliente y la del restaurante para pintar la nota.
    ========================================================================== */

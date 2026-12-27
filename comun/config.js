@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Configuración de MenúSeguro
+   Configuración de AlergiaZero
    --------------------------------------------------------------------------
    Pega aquí los datos de tu proyecto de Supabase
    (Supabase → Project Settings → API → "Project URL" y "anon public").

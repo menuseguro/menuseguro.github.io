@@ -1,6 +1,6 @@
 {
-  "name": "menúseguro",
-  "short_name": "menúseguro",
+  "name": "AlergiaZero",
+  "short_name": "AlergiaZero",
   "description": "Escanea el QR del menú del día y mira qué platos puedes comer según tus alergias.",
   "id": "./",
   "start_url": "./",

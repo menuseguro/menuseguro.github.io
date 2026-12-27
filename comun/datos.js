@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MenúSeguro · capa de datos
+   AlergiaZero · capa de datos
    --------------------------------------------------------------------------
    Las dos apps hablan solo con este archivo. Hay dos "motores":
      · Supabase (base de datos y cuentas reales), si config.js tiene datos.
