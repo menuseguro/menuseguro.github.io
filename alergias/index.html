@@ -376,10 +376,11 @@ async function tryClient(btn){
   if(btn){ btn.disabled=true; btn.innerHTML='<span class="spinner sm"></span>' }
   try{
     await DB.signInAnon(); email=null;
-    P={name:'Prueba', allergens:['frutos','pescado'], traces:true, consent_at:nowISO()};
-    await DB.saveProfile(P); L.del('draft');
+    // sin permiso no se guarda nada: la pantalla de consentimiento pide marcar la casilla y guarda al aceptar
+    P={name:'Prueba', allergens:['frutos','pescado'], traces:true, consent_at:null};
+    L.del('draft');
     toast('Perfil de ejemplo: alérgico a frutos de cáscara y pescado. Cámbialo en tu perfil.');
-    afterLogin();
+    consentGate();
   }catch(e){ if(btn){ btn.disabled=false; btn.textContent='Probar' } toast(e.message) }
 }
 function afterLogin(){ if(rid || scanned) return openMenu(); home() }
@@ -388,7 +389,7 @@ function consentGate(){
   theme('dark'); window.scrollTo(0,0);
   root.innerHTML = `<div class="dark"><div class="bar">${brandHtml()}</div><div class="welcome">
     <h1>Un <em>permiso</em>.</h1>
-    <p>Tus alergias son un dato de salud. Para seguir guardándolas en tu perfil necesitamos tu consentimiento.</p>
+    <p>Tus alergias son un dato de salud. Para guardarlas en tu perfil necesitamos tu consentimiento.</p>
     ${consentHtml(false)}
     <button class="btn lime block" id="cgo" style="margin-top:18px">Aceptar y continuar</button>
     <button class="btn ghost block" id="cno" style="color:var(--mint);margin-top:6px">No, borra mi perfil</button></div></div>`;
