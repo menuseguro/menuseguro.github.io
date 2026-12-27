@@ -118,10 +118,16 @@ function supabaseDB(app){
       if(s.user.is_anonymous){ const r=await sb.auth.refreshSession(); s=r.data.session||s }   // por si acaba de confirmar el correo
       return s.user.is_anonymous ? 'anon' : 'ok';
     },
+    /* ¿El restaurante es de esta misma cuenta? (el mismo correo sirve para las dos apps) */
+    async isOwner(rid){ if(!uid) return false; const {data}=await sb.from('restaurants').select('id').eq('id',rid).eq('owner',uid).maybeSingle(); return !!data },
     async myRating(rid){ if(!uid) return null; return ok(await sb.from('ratings').select('score,tags').eq('restaurant_id',rid).eq('user_id',uid).maybeSingle()) },
     async rate(rid,{score,tags}){
-      const {error}=await sb.from('ratings').upsert({restaurant_id:rid,user_id:uid,score,tags});
-      if(error) throw /row-level security/i.test(error.message) ? new Error('No puedes valorar este restaurante con esta cuenta.') : niceError(error);
+      const send=()=>sb.from('ratings').upsert({restaurant_id:rid,user_id:uid,score,tags}), denied=e=>e && /row-level security/i.test(e.message);
+      let {error}=await send();
+      // el permiso guardado puede ser de antes de confirmar el correo: se renueva y se prueba otra vez
+      if(denied(error)){ await sb.auth.refreshSession(); ({error}=await send()) }
+      if(denied(error)) throw new Error(await this.isOwner(rid) ? 'Este restaurante es de tu cuenta: no puedes ponerle nota.' : 'No se ha podido publicar. Cierra sesión, vuelve a entrar con tu correo e inténtalo otra vez.');
+      if(error) throw niceError(error);
     },
     async unrate(rid){ ok(await sb.from('ratings').delete().eq('restaurant_id',rid).eq('user_id',uid)) },
     /* Borrar la cuenta entera, correo incluido. Por cascada se van también el restaurante,
@@ -220,9 +226,10 @@ function demoDB(app){
       return wait(out);
     },
     async canRate(){ const u=db().users.find(x=>x.id===uid()); return !u?'none':u.email?'ok':'anon' },
+    async isOwner(rid){ return !!uid() && db().restaurants.some(r=>r.id===rid && r.owner===uid()) },
     async myRating(rid){ const r=db().ratings.find(x=>x.restaurant_id===rid && x.user_id===uid()); return wait(r?{score:r.score,tags:r.tags}:null) },
     async rate(rid,{score,tags}){
-      const d=db(); if(d.restaurants.some(r=>r.id===rid && r.owner===uid())) throw new Error('No puedes valorar este restaurante con esta cuenta.');
+      const d=db(); if(d.restaurants.some(r=>r.id===rid && r.owner===uid())) throw new Error('Este restaurante es de tu cuenta: no puedes ponerle nota.');
       d.ratings=d.ratings.filter(x=>!(x.restaurant_id===rid && x.user_id===uid())); d.ratings.push({restaurant_id:rid,user_id:uid(),score,tags}); save(d); return wait();
     },
     async unrate(rid){ const d=db(); d.ratings=d.ratings.filter(x=>!(x.restaurant_id===rid && x.user_id===uid())); save(d); return wait() },

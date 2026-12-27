@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=9"></script>
-<script src="../comun/alergenos.js?v=9"></script>
-<script src="../comun/valoraciones.js?v=9"></script>
-<script src="../comun/datos.js?v=9"></script>
+<script src="../comun/config.js?v=10"></script>
+<script src="../comun/alergenos.js?v=10"></script>
+<script src="../comun/valoraciones.js?v=10"></script>
+<script src="../comun/datos.js?v=10"></script>
 <style>
 :root{
   --forest:#12352b; --forest-2:#1b4a3c; --forest-3:#2a6150; --mint:#bfe8cf; --lime:#d9f26b;
@@ -374,6 +374,7 @@ let P=null, email=null;                  // perfil del usuario conectado
 let rid=null, scanned=null, unwatch=null;
 let draft = L.get('draft', {name:'', allergens:[], traces:false}), step=0;
 let filter='mine';
+let own=false;   // el restaurante abierto es de esta misma cuenta
 let RT=null, mine=null, wantRate=false;   // valoración pública del restaurante abierto, la mía, y si hay que abrir la hoja al volver de entrar
 const nowISO = () => new Date().toISOString();
 /* Consentimiento explícito para guardar las alergias (dato de salud, RGPD art. 9) */
@@ -599,7 +600,7 @@ const isCartaM = m => m && m.kind==='carta';
 const rdateHtml = m => isCartaM(m) ? 'Carta' : `${esc(fmtDate(m.date))}${m.price?` · ${esc(m.price)}`:''}`;
 const emptyTxt = m => isCartaM(m) ? 'El restaurante todavía no ha añadido platos a su carta.' : 'El restaurante todavía no ha marcado los platos de hoy.';
 async function openMenu(){
-  let data = scanned; RT=null; mine=null;
+  let data = scanned; RT=null; mine=null; own=false;
   const rates = rid ? loadRating() : null;
   if(rid){
     const anim = P ? new Promise(r=>scanning(r)) : Promise.resolve();
@@ -682,9 +683,9 @@ function guestMenu(quiet){
 async function loadRating(){
   const id=rid;
   try{
-    const [all, my] = await Promise.all([DB.ratings([id]), DB.myRating(id).catch(()=>null)]);
+    const [all, my, ow] = await Promise.all([DB.ratings([id]), DB.myRating(id).catch(()=>null), DB.isOwner(id).catch(()=>false)]);
     if(id!==rid) return;
-    RT = all && all[id] || null; mine = my;
+    RT = all && all[id] || null; mine = my; own = ow;
     if(document.getElementById('list')) renderRating();
   }catch{}
 }
@@ -699,11 +700,11 @@ function renderRating(still){
     ${has?`<div class="rdist" role="img" aria-label="${RATE_BANDS.map((l,i)=>`Notas de ${l}: ${r.dist[i]}`).join('. ')}">${RATE_BANDS.map((l,i)=>`<span>${l}</span><i><u style="width:${r.dist[i]/max*100}%"></u></i><span>${r.dist[i]}</span>`).join('')}</div>`:''}
     ${tg.length?`<div class="rtags">${tg.map(t=>`<span>${RATE_TAGS[t.k]}<b>${t.n}</b></span>`).join('')}</div>`:''}
     ${tr?`<div class="trialn">${ringHtml(tr.score,'still')}<div><b>Tu nota de prueba: ${rateWord(tr.score).toLowerCase()}</b><span>Solo la ves tú, en este móvil. No cuenta en la nota del restaurante.</span></div></div>`:''}
-    <button class="btn ${mine||tr?'line':'forest'} block" onclick="openRate(${tr?'true':''})">${mine?`Tu nota es un ${mine.score} · Cambiar`:tr?'Cambiar mi nota de prueba':'Valorar cómo atienden las alergias'}</button>
+    <button class="btn ${mine||tr?'line':'forest'} block" onclick="openRate(${tr?'true':''})">${mine?`Tu nota es un ${mine.score} · Cambiar`:tr?'Cambiar mi nota de prueba':own?'Probar cómo se valora':'Valorar cómo atienden las alergias'}</button>
     <p class="fine">Es la opinión de otros clientes, no una garantía. Aunque la nota sea alta, confirma siempre tus alérgenos con el personal.</p></section>`;
 }
 /* Sin cuenta se puede probar a valorar: esa nota se queda en este móvil y no cuenta en la nota pública */
-const trialOf = id => (!email && !mine && L.get('trial',{})[id]) || null;
+const trialOf = id => ((!email || own) && !mine && L.get('trial',{})[id]) || null;
 function setTrial(id,v){ const t=L.get('trial',{}); if(v) t[id]=v; else delete t[id]; L.set('trial',t) }
 let rateBack=null;
 function closeRate(){ const e=document.querySelector('.rs'); if(!e) return; e.remove(); document.body.style.overflow=''; removeEventListener('keydown',rateKey); if(rateBack&&rateBack.isConnected) rateBack.focus() }
@@ -728,7 +729,7 @@ function rateSheet(body){
 async function openRate(trial){
   let can; try{ can=await DB.canRate() }catch(e){ return toast(e.message) }
   if(can==='anon' && trial!=='correo') trial=true;   // «Probar sin cuenta»: directo a la nota de prueba
-  if(can==='ok') trial=false;
+  if(can==='ok') trial=own;          // el dueño ve cómo funciona, pero su nota no cuenta
   if(can==='none' && (!trial || trial==='correo')){
     rateSheet(`<h2>Valora con tu cuenta</h2><p class="fine" style="font-size:15px">Así cada persona pone una sola nota y nadie puede inflarla. El restaurante no ve quién la ha puesto.</p>
       <button class="btn forest block" style="margin-top:20px" onclick="closeRate();wantRate=true;loginView()">Ya tengo cuenta</button>
@@ -754,7 +755,7 @@ async function openRate(trial){
   const old = trial ? trialOf(rid) : mine || L.get('trial',{})[rid];   // al pasar a cuenta, se parte de la nota de prueba
   let score=old?old.score:0; const tags=new Set(old?old.tags.filter(k=>RATE_TAGS[k]):[]);
   const e=rateSheet(`<h2>¿Cómo te han atendido con las alergias?</h2><p class="fine" style="font-size:15px;margin-top:8px">En ${esc(scanned.name)}. Piensa solo en los alérgenos: si estaban claros y si el personal supo responderte.</p>
-    ${trial?`<div class="tnote"><b>Nota de prueba.</b> Se queda en este móvil y no cuenta en la nota del restaurante.<button onclick="openRate('correo')">Quiero que cuente</button></div>`:''}
+    ${own?`<div class="tnote"><b>Este restaurante es de tu cuenta.</b> No puedes ponerle una nota que cuente, pero puedes probar cómo funciona: se queda en este móvil. Para valorarlo de verdad, un cliente tiene que entrar con su propio correo.</div>`:trial?`<div class="tnote"><b>Nota de prueba.</b> Se queda en este móvil y no cuenta en la nota del restaurante.<button onclick="openRate('correo')">Quiero que cuente</button></div>`:''}
     <div class="dial"><span id="rdial"></span><span id="rword" aria-live="polite"></span></div>
     <div class="nums" role="group" aria-label="Tu nota del 1 al 10">${Array.from({length:10},(_,i)=>`<button data-s="${i+1}">${i+1}</button>`).join('')}</div>
     <p class="q">¿Qué han hecho bien? <span>Opcional</span></p>
@@ -947,7 +948,7 @@ async function deleteProfile(skipAsk){
 }
 async function logout(){
   if(!confirm('¿Cerrar sesión en este móvil?')) return;
-  await DB.signOut(); P=null; email=null; mine=null; draft={name:'',allergens:[],traces:false}; L.del('draft'); L.del('trial'); if(scanned){ showMenu(); toast('Has cerrado sesión') } else { stopWatch(); clearHash(); boot() }
+  await DB.signOut(); P=null; email=null; mine=null; own=false; draft={name:'',allergens:[],traces:false}; L.del('draft'); L.del('trial'); if(scanned){ showMenu(); toast('Has cerrado sesión') } else { stopWatch(); clearHash(); boot() }
 }
 
 /* ---------- tarjeta para enseñar al camarero ---------- */
