@@ -50,7 +50,7 @@ y abre <http://localhost:8765/restaurante/>.
 4. En **Authentication → URL Configuration**, pon como *Site URL* la dirección donde publiques la web.
    Para que funcione **«Probar sin cuenta»** (restaurante y alérgico), activa **Authentication → Sign In / Providers → Allow anonymous sign-ins**.
    Mientras pruebas, puedes desactivar **Authentication → Providers → Email → Confirm email** para no tener que confirmar cada cuenta por correo.
-   Si ya habías ejecutado el esquema antes, ejecuta también [`supabase/actualizacion-3.sql`](supabase/actualizacion-3.sql) (permite borrar la cuenta entera, correo incluido, desde las apps) y [`supabase/actualizacion-4.sql`](supabase/actualizacion-4.sql) (tipo de restaurante: menú del día o carta fija, y secciones propias de la carta) y [`supabase/actualizacion-5.sql`](supabase/actualizacion-5.sql) (valoraciones; hasta que se ejecute, las apps no enseñan ninguna nota).
+   Si ya habías ejecutado el esquema antes, ejecuta también [`supabase/actualizacion-3.sql`](supabase/actualizacion-3.sql) (permite borrar la cuenta entera, correo incluido, desde las apps) y [`supabase/actualizacion-4.sql`](supabase/actualizacion-4.sql) (tipo de restaurante: menú del día o carta fija, y secciones propias de la carta) y [`supabase/actualizacion-5.sql`](supabase/actualizacion-5.sql) y [`supabase/actualizacion-6.sql`](supabase/actualizacion-6.sql) (valoraciones y nota desde la primera; hasta que se ejecute, las apps no enseñan ninguna nota).
 5. Rellena en [`comun/config.js`](comun/config.js) `RESPONSABLE`, `NIF`, `DOMICILIO` y `CONTACTO`: salen en el aviso legal y la privacidad. Mientras estén vacíos, la página de condiciones los marca en rojo como pendientes.
 
 ### 2. Publicar la web (GitHub Pages, gratis)
@@ -65,5 +65,5 @@ y abre <http://localhost:8765/restaurante/>.
 
 - Cualquiera puede **leer** el menú de un restaurante (es lo que muestra el QR), pero solo su dueño puede cambiarlo.
 - El perfil de alergias de cada cliente solo lo puede ver y cambiar él mismo.
-- Las valoraciones son solo sobre cómo atiende el restaurante las alergias, no sobre la comida o el local. Son de clientes con correo confirmado, una por persona. Solo se publican los totales, con media a partir de 3.
+- Las valoraciones son solo sobre cómo atiende el restaurante las alergias, no sobre la comida o el local. Son de clientes con correo confirmado, una por persona. Solo se publican los totales, con media desde la primera.
 - Aviso legal visible en la app: la información la declara el restaurante y el cliente debe confirmarla con el personal.

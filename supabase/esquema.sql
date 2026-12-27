@@ -139,7 +139,7 @@ grant execute on function public.delete_my_account() to authenticated;
 --     a cada restaurante, y cambiarla o borrarla cuando quiera.
 --   · El dueño no puede valorar su propio restaurante con esa misma cuenta.
 --   · Nadie puede ver quién ha puesto cada nota: solo se publican los totales,
---     y la media no aparece hasta que hay 3 valoraciones.
+--     y la media aparece desde la primera valoración.
 -- ==========================================================================
 create table if not exists public.ratings (
   restaurant_id uuid not null references public.restaurants(id) on delete cascade,
@@ -178,9 +178,9 @@ language sql stable security definer set search_path = '' as $$
   select r.id,
     (select count(*)::int from public.dishes d where d.restaurant_id = r.id and btrim(d.name) <> ''),
     s.n,
-    case when s.n >= 3 then s.media end,
-    case when s.n >= 3 then s.dist end,
-    case when s.n >= 3 then (
+    case when s.n >= 1 then s.media end,
+    case when s.n >= 1 then s.dist end,
+    case when s.n >= 1 then (
       select coalesce(jsonb_agg(jsonb_build_object('k', t.k, 'n', t.c) order by t.c desc, t.k), '[]'::jsonb)
       from (select u.k, count(distinct v.user_id)::int as c
             from public.ratings v cross join lateral unnest(v.tags) as u(k)

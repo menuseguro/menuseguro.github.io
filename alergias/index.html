@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=10"></script>
-<script src="../comun/alergenos.js?v=10"></script>
-<script src="../comun/valoraciones.js?v=10"></script>
-<script src="../comun/datos.js?v=10"></script>
+<script src="../comun/config.js?v=11"></script>
+<script src="../comun/alergenos.js?v=11"></script>
+<script src="../comun/valoraciones.js?v=11"></script>
+<script src="../comun/datos.js?v=11"></script>
 <style>
 :root{
   --forest:#12352b; --forest-2:#1b4a3c; --forest-3:#2a6150; --mint:#bfe8cf; --lime:#d9f26b;
@@ -694,9 +694,9 @@ function renderRating(still){
   if(!RT){ c.innerHTML=b.innerHTML=''; return }
   const r=RT, has=r.avg!=null, st=still?' still':'';
   c.innerHTML = `<button class="rchip" onclick="document.getElementById('rbox').scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'})">${ringHtml(r.avg,'xs'+st)}${has?`<span class="sc">${fmtScore(r.avg)}<small>/10</small></span>`:''}<span class="tx"><b>${has?`Atención a alergias: ${rateWord(r.avg).toLowerCase()}`:'Atención a alergias: sin nota'}</b>${nDishes(r.dishes)} · ${r.n?nRatings(r.n):'sin valoraciones'}</span></button>`;
-  const tr=trialOf(rid), falta=RATE_MIN-r.n, max=has?Math.max(...r.dist):0, tg=has?topTags(r):[];
+  const tr=trialOf(rid), max=has?Math.max(...r.dist):0, tg=has?topTags(r):[];
   b.innerHTML = `<section class="rbox"><h3>Cómo atienden las alergias</h3>
-    <div class="rtop">${ringHtml(r.avg,st)}<div class="w"><b>${has?rateWord(r.avg):r.n?`Falta${falta===1?'':'n'} ${falta} para tener nota`:'Todavía nadie ha valorado'}</b><span>${r.n?nRatings(r.n):`La nota sale con ${RATE_MIN} valoraciones`}</span><span>${nDishes(r.dishes)}</span></div></div>
+    <div class="rtop">${ringHtml(r.avg,st)}<div class="w"><b>${has?rateWord(r.avg):r.n?'Aún sin nota media':'Todavía nadie ha valorado'}</b><span>${r.n?nRatings(r.n):'Sé la primera persona en hacerlo'}</span><span>${nDishes(r.dishes)}</span></div></div>
     ${has?`<div class="rdist" role="img" aria-label="${RATE_BANDS.map((l,i)=>`Notas de ${l}: ${r.dist[i]}`).join('. ')}">${RATE_BANDS.map((l,i)=>`<span>${l}</span><i><u style="width:${r.dist[i]/max*100}%"></u></i><span>${r.dist[i]}</span>`).join('')}</div>`:''}
     ${tg.length?`<div class="rtags">${tg.map(t=>`<span>${RATE_TAGS[t.k]}<b>${t.n}</b></span>`).join('')}</div>`:''}
     ${tr?`<div class="trialn">${ringHtml(tr.score,'still')}<div><b>Tu nota de prueba: ${rateWord(tr.score).toLowerCase()}</b><span>Solo la ves tú, en este móvil. No cuenta en la nota del restaurante.</span></div></div>`:''}

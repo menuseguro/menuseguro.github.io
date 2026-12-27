@@ -3,7 +3,7 @@
    No es una nota general del sitio (comida, precio, ambiente): para eso ya está Google.
    Lo que comparten la app del cliente y la del restaurante para pintar la nota.
    ========================================================================== */
-const RATE_MIN = 3;      // valoraciones necesarias para enseñar la media (igual que en ratings_summary)
+const RATE_MIN = 1;      // valoraciones necesarias para enseñar la media (igual que en ratings_summary)
 // La base de datos también admite 'precio' y 'sitio', de la primera versión: ya no se usan
 const RATE_TAGS = {alergenos:'Alérgenos bien indicados', trato:'El personal sabía del tema', comida:'Varias opciones para mí', rapido:'Resolvieron mis dudas rápido'};
 const RATE_BANDS = ['9-10','7-8','5-6','3-4','1-2'];
