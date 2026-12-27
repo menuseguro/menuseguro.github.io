@@ -28,7 +28,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--tomate);outline-offset:3px}
-.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.band{padding:clamp(40px,5.5vw,76px) max(5vw,18px)}
 .in{max-width:1200px;margin:0 auto}
 h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.03;text-wrap:balance}
 h2{font-size:clamp(33px,4.6vw,54px)}h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
@@ -68,32 +68,39 @@ h1{font-size:clamp(42px,5vw,68px)}
 .pl.no b{color:#6d7b75;text-decoration:line-through;text-decoration-thickness:1px}.pl b{font-weight:600}.pl.no span{color:#b03a20}.pl.tr span{color:#8a5a08}
 .nota{font-size:14px;color:#51635c;margin-top:16px}
 
-.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.5vw,52px);margin-top:52px}
-.paso{display:flex;flex-direction:column}.paso p{margin-top:10px;margin-bottom:28px}
-.vent{margin-top:auto;height:470px;overflow:hidden;border-radius:8px;display:flex;justify-content:center;padding-top:36px}
-.vent .tel{width:min(270px,82%);height:max-content;flex:none}
-.v1{background:var(--tomate)}.v2{background:var(--menta)}.v3{background:var(--bosque)}
-
-.modos{display:grid;grid-template-columns:1fr 1fr}
-.modos>div{padding:clamp(44px,6vw,88px) max(5vw,18px)}.modos>div:first-child{background:var(--menta);padding-left:max(5vw,18px,calc((100vw - 1200px)/2))}.modos>div:last-child{background:var(--lima);padding-right:max(5vw,18px,calc((100vw - 1200px)/2))}
-.modos h2{font-size:clamp(30px,3.6vw,44px)}.modos p{font-size:19px;margin-top:16px;max-width:27em}
-
-.dudas{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,88px);margin-top:44px}.dudas p{margin-top:8px;color:#3b4d46}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.fl{display:flex;gap:8px;flex:none}.fl button{width:48px;height:48px;border-radius:50%;border:2px solid var(--bosque);background:none;display:grid;place-items:center}.fl button:hover{background:var(--menta)}.fl svg{width:20px;height:20px}
+#como{padding-inline:0}#como .cab{margin-inline:max(5vw,18px,calc((100vw - 1200px)/2))}
+.tira{--g:max(5vw,18px,calc((100vw - 1200px)/2));display:flex;gap:16px;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.tira::-webkit-scrollbar{display:none}
+.pan{flex:none;width:min(760px,82vw);height:430px;grid-template-rows:minmax(0,1fr);border-radius:10px;overflow:hidden;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:0 40px}
+.pan>div:first-child{align-self:center}.pan h3{font-size:36px;letter-spacing:-.035em;line-height:1.04}.pan p{margin-top:14px;font-size:18px;line-height:1.45}
+.pan .tel{margin-top:36px;width:270px;height:max-content;justify-self:center}
+.c1{background:var(--tomate);color:#fff}.c2{background:var(--menta)}.c3{background:var(--bosque);color:#fff}.c4{background:var(--lima)}.c5{background:#ffd9cc}
+.lis{align-self:center;list-style:none;margin:0;padding:0;font-weight:700;font-size:20px}.lis li{padding:11px 0;border-bottom:2px solid #12352b2b;line-height:1.2}.lis li:last-child{border:0}.lis small{display:block;font-size:14px;font-weight:600;opacity:.75}
+.dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px clamp(32px,6vw,88px);align-items:start}
+details{border-bottom:2px solid #d5ded9}details:first-child{border-top:2px solid #d5ded9}summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:10px 0;font-weight:700;font-size:19px;line-height:1.25;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:28px;font-weight:500;line-height:1}details[open] summary::after{content:"–"}details p{padding:0 40px 20px 0;color:#3b4d46}
 .fin{background:var(--tomate);color:#fff}
-.fin p{font-size:20px;margin:20px 0 34px;max-width:34em}
-.correo{display:block;font-size:clamp(21px,5.2vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1.1;text-decoration-thickness:.05em;text-underline-offset:.14em}
-.fin .acts{margin-top:34px}.fin .btn{background:#fff;color:#8e2f1a;border-color:#fff}.fin .btn:hover{background:#fbe6df}.fin .btn.b{background:none;color:#fff}.fin .btn.b:hover{background:#ffffff1f}.fin :focus-visible{outline-color:#fff}
+.fin .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 60px;align-items:center}.fin p{font-size:19px;margin-top:14px;max-width:26em}
+.correo{display:block;font-size:clamp(21px,3.3vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.1;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.fin .acts{margin-top:22px}.fin .btn{background:#fff;color:#8e2f1a;border-color:#fff}.fin .btn:hover{background:#fbe6df}.fin .btn.b{background:none;color:#fff}.fin .btn.b:hover{background:#ffffff1f}.fin :focus-visible{outline-color:#fff}
 footer{background:var(--bosque);color:#fff;padding:34px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}footer .marca{margin-right:auto}footer a:not(.marca){padding:8px 0}
 
 @media(max-width:900px){
  nav a.m{display:none}
- .hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.txt{padding:26px 0 16px}.txt p{margin:18px 0 24px;font-size:18px}
- .mesa{height:430px}.mesa>svg{width:720px;height:720px;top:62%}.mesa .tel{width:262px;top:36px;margin-left:-76px}.atril{width:134px;padding:12px 12px 10px;font-size:13px;bottom:52px}
- .dos,.modos,.dudas{grid-template-columns:minmax(0,1fr)}
- .modos>div:first-child,.modos>div:last-child{padding-inline:max(5vw,18px)}
- .pasos{grid-template-columns:minmax(0,1fr);gap:56px}.vent{height:430px}
+ .hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.txt{padding:14px 0 12px}.txt p{margin:14px 0 20px;font-size:18px}
+ .mesa{height:300px}.mesa>svg{width:720px;height:720px;top:80%}.mesa .tel{width:236px;top:22px;margin-left:-50px}.atril{width:126px;padding:11px 11px 9px;font-size:13px;bottom:34px;left:8px}
+ .dos,.dudas,.fin .in{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:480px){.acts .btn{width:100%;justify-content:center}.alg{grid-template-columns:repeat(3,minmax(0,1fr))}.alg button{font-size:13px}.carta{box-shadow:none}}
+@media(max-width:700px){
+ nav{padding-block:12px}.hero .acts{flex-wrap:nowrap;gap:8px}.hero .btn{flex:1 1 auto;justify-content:center;padding:0 12px}.hero .btn span{display:none}
+ .prueba .lead{margin:10px 0 18px;font-size:18px}.dos{gap:18px}
+ .alg{grid-template-columns:none;grid-template-rows:repeat(2,72px);grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;margin-inline:calc(-1*max(5vw,18px));padding:3px max(5vw,18px);scrollbar-width:none}.alg::-webkit-scrollbar{display:none}.alg button{min-height:0;font-size:13px;gap:4px}
+ .traz{margin-top:10px}
+ .carta{padding:18px;box-shadow:none}.cuenta{font-size:24px;margin:6px 0 2px}.carta h4{display:none}.pl{font-size:15.5px;padding:8px 0}.pl span{font-size:13px}.nota{margin-top:12px}
+ .tira{gap:12px;margin-top:20px}.pan{height:460px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding:24px 22px 0}.pan>div:first-child{align-self:start}.pan h3{font-size:28px}.pan p{font-size:16.5px;margin-top:8px}.pan .tel{width:230px;margin-top:20px}.lis{align-self:end;margin-bottom:14px;font-size:21px}.lis li{padding:11px 0}
+ .fl button{width:44px;height:44px}summary{font-size:18px}
+ .fin .acts{flex-wrap:nowrap;gap:8px}.fin .btn{flex:1;justify-content:center;padding:0 10px;text-align:center;line-height:1.15}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -104,7 +111,7 @@ footer{background:var(--bosque);color:#fff;padding:34px max(5vw,18px)}footer .in
   <div class="txt">
    <h1>Tus clientes con alergias sabrán qué pedir</h1>
    <p>Marcas los alérgenos de tus platos y pones un QR en la mesa. Cada persona ve en su móvil qué puede comer de tu menú.</p>
-   <div class="acts"><a class="btn" href="#contacto">Lo quiero en mi restaurante</a><a class="btn b" href="#prueba">Probar un menú</a></div>
+   <div class="acts"><a class="btn" href="#contacto">Lo quiero<span>&nbsp;en mi restaurante</span></a><a class="btn b" href="#prueba">Probar un menú</a></div>
   </div>
   <div class="mesa">
    <svg viewBox="0 0 900 900" aria-hidden="true">
@@ -134,35 +141,31 @@ footer{background:var(--bosque);color:#fff;padding:34px max(5vw,18px)}footer .in
  </div>
 </div></section>
 
-<section class="band" id="como"><div class="in">
- <h2>De tu cocina a su mesa</h2>
- <div class="pasos">
-  <div class="paso"><h3>Marcas cada plato</h3><p>Tocas los alérgenos que lleva y los que puede tener en trazas. Se publica solo, desde tu móvil.</p><div class="vent v1"><div class="tel"><img loading="lazy" src="portada/cocina.webp" width="780" height="1688" alt="Pantalla de cocina: merluza a la romana con gluten, huevo y pescado marcados"></div></div></div>
-  <div class="paso"><h3>Imprimes el cartel una vez</h3><p>El QR es siempre el mismo. Cambias el menú y el cartel de la mesa sigue sirviendo.</p><div class="vent v2"><div class="tel"><img loading="lazy" src="portada/cartel.webp" width="780" height="1688" alt="Cartel del menú del día listo para imprimir"></div></div></div>
-  <div class="paso"><h3>Tu cliente lo escanea</h3><p>Crea su perfil una vez y ve sus platos, sin instalar nada. Desde ahí también avisa al camarero.</p><div class="vent v3"><div class="tel"><img loading="lazy" src="portada/cliente.webp" width="780" height="1688" alt="Menú filtrado para un cliente con alergia al gluten"></div></div></div>
- </div>
-</div></section>
-
-<section class="modos" aria-label="Tipos de restaurante">
- <div><h2>Si cambias de menú cada día</h2><p>Guardas tus platos con sus alérgenos y cada mañana eliges los de hoy. Si repites un plato, la app te pide revisarlo otra vez.</p></div>
- <div><h2>Si tienes carta fija</h2><p>La marcas una vez, con tus propias secciones: carnes, pescados, pizzas. Solo vuelves a entrar cuando cambia algo.</p></div>
+<section class="band" id="como">
+ <div class="cab"><h2>De tu cocina a su mesa</h2><div class="fl"><button type="button" id="ant" aria-label="Anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" id="sig" aria-label="Siguiente"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
+ <div class="tira" id="tira" tabindex="0" role="region" aria-label="Cómo funciona, desliza de lado">
+  <article class="pan c1"><div><h3>Marcas cada plato</h3><p>Tocas los alérgenos que lleva y los que puede tener en trazas. Se publica solo.</p></div><div class="tel"><img src="portada/cocina.webp" width="780" height="1688" alt="Pantalla de cocina: merluza a la romana con gluten, huevo y pescado marcados"></div></article>
+  <article class="pan c2"><div><h3>Imprimes el cartel una vez</h3><p>El QR es siempre el mismo. Cambias el menú y el cartel sigue sirviendo.</p></div><div class="tel"><img src="portada/cartel.webp" width="780" height="1688" alt="Cartel del menú del día listo para imprimir"></div></article>
+  <article class="pan c3"><div><h3>Tu cliente lo escanea</h3><p>Crea su perfil una vez y ve sus platos, sin instalar nada.</p></div><div class="tel"><img src="portada/cliente.webp" width="780" height="1688" alt="Menú filtrado para un cliente con alergia al gluten"></div></article>
+  <article class="pan c4"><div><h3>Si cambias de menú cada día</h3><p>Guardas tus platos y cada mañana eliges los de hoy. Si repites uno, la app te pide revisarlo otra vez.</p></div><ul class="lis"><li><small>Lunes</small>Lentejas con chorizo</li><li><small>Martes</small>Crema de calabaza</li><li><small>Miércoles</small>Ensalada con ventresca</li></ul></article>
+  <article class="pan c5"><div><h3>Si tienes carta fija</h3><p>La marcas una vez, con tus propias secciones. Solo vuelves a entrar cuando cambia algo.</p></div><ul class="lis"><li>Entrantes</li><li>Carnes</li><li>Pescados</li><li>Postres</li></ul></article>
+  </div>
 </section>
 
-<section class="band" id="dudas"><div class="in">
+<section class="band" id="dudas" style="padding-top:0"><div class="in dudas">
  <h2>Lo que nos vas a preguntar</h2>
- <div class="dudas">
-  <div><h3>¿Estoy obligado a informar de los alérgenos?</h3><p>Sí. El Reglamento (UE) 1169/2011 y el Real Decreto 126/2015 obligan a bares y restaurantes a informar de 14 alérgenos. Son los que marcas en la app.</p></div>
-  <div><h3>¿Quién responde de lo que se publica?</h3><p>El restaurante, igual que con una carta en papel. La app recuerda al cliente que confirme con el personal antes de pedir.</p></div>
-  <div><h3>¿Y si un plato no está revisado?</h3><p>El cliente lo ve aparte, como «Sin revisar», con el aviso de que pregunte. Nunca aparece como apto.</p></div>
-  <div><h3>¿Necesito comprar algo?</h3><p>No hace falta ningún aparato. Lo llevas desde el móvil, la tablet o el ordenador que ya tienes.</p></div>
+ <div>
+  <details><summary>¿Estoy obligado a informar de los alérgenos?</summary><p>Sí. El Reglamento (UE) 1169/2011 y el Real Decreto 126/2015 obligan a bares y restaurantes a informar de 14 alérgenos. Son los que marcas en la app.</p></details>
+  <details><summary>¿Quién responde de lo que se publica?</summary><p>El restaurante, igual que con una carta en papel. La app recuerda al cliente que confirme con el personal antes de pedir.</p></details>
+  <details><summary>¿Y si un plato no está revisado?</summary><p>El cliente lo ve aparte, como «Sin revisar», con el aviso de que pregunte. Nunca aparece como apto.</p></details>
+  <details><summary>¿Necesito comprar algún aparato?</summary><p>No. Lo llevas desde el móvil, la tablet o el ordenador que ya tienes.</p></details>
  </div>
 </div></section>
 
 <section class="band fin" id="contacto"><div class="in">
- <h2>¿Lo vemos con tu menú?</h2>
- <p>Escríbenos con el nombre de tu restaurante y te enseñamos cómo quedaría.</p>
- <a class="correo" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">menuseguro20206<wbr>@gmail.com</a>
- <div class="acts"><a class="btn" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">Escribir un correo</a><button class="btn b" id="copiar" type="button">Copiar la dirección</button></div>
+ <div><h2>¿Lo vemos con tu menú?</h2><p>Escríbenos con el nombre de tu restaurante y te enseñamos cómo quedaría.</p></div>
+ <div><a class="correo" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">menuseguro20206<wbr>@gmail.com</a>
+ <div class="acts"><a class="btn" href="mailto:menuseguro20206@gmail.com?subject=Me%20interesa%20men%C3%BAseguro&body=Nombre%20del%20restaurante%3A%0ADirecci%C3%B3n%3A%0APersona%20de%20contacto%3A%0ATel%C3%A9fono%3A%0A">Escribir un correo</a><button class="btn b" id="copiar" type="button">Copiar la dirección</button></div></div>
 </div></section>
 </main>
 <footer><div class="in"><a class="marca" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><path d="M11.5 16.4l3.1 3.1 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>menú<i>seguro</i></span></a><a href="restaurante/">Entrar como restaurante</a><a href="alergias/">App para clientes</a><a href="condiciones/">Aviso legal y privacidad</a></div></footer>
@@ -197,6 +200,9 @@ footer{background:var(--bosque);color:#fff;padding:34px max(5vw,18px)}footer .in
  };
  $('alg').onclick=e=>{const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k; sel.has(k)?sel.delete(k):sel.add(k); pinta()};
  $('trazas').onchange=pinta; pinta();
+ const T=$('tira'), mueve=d=>T.scrollBy({left:d*(T.firstElementChild.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ $('ant').onclick=()=>mueve(-1); $('sig').onclick=()=>mueve(1);
+ T.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key]; if(d){e.preventDefault();mueve(d)}};
  $('copiar').onclick=async e=>{const b=e.currentTarget; try{await navigator.clipboard.writeText('menuseguro20206@gmail.com'); b.textContent='Dirección copiada'}catch{b.textContent='Cópiala de arriba'} setTimeout(()=>b.textContent='Copiar la dirección',2500)};
 }
 </script>
