@@ -17,9 +17,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=7"></script>
-<script src="../comun/alergenos.js?v=7"></script>
-<script src="../comun/datos.js?v=7"></script>
+<script src="../comun/config.js?v=8"></script>
+<script src="../comun/alergenos.js?v=8"></script>
+<script src="../comun/valoraciones.js?v=8"></script>
+<script src="../comun/datos.js?v=8"></script>
 <style>
 :root{
   --forest:#12352b; --forest-2:#1b4a3c; --forest-3:#2a6150; --mint:#bfe8cf; --lime:#d9f26b;
@@ -310,6 +311,50 @@ a{color:inherit}
 .dc .mini i .ico{width:15px;height:15px}
 .dc .mini i.c{background:var(--bad);color:#fff}
 .dc .mini i.t{background:var(--warn-soft);color:var(--warn);outline:1.5px dashed var(--warn);outline-offset:-1.5px}
+/* ---------- valoraciones ---------- */
+.ring{position:relative;display:inline-grid;place-items:center;width:96px;height:96px;flex:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring circle{stroke-width:9}
+.ring .off{stroke:#e6dfcf} .ring .on{stroke:var(--forest);animation:fade .35s both;animation-delay:calc(var(--k)*45ms)}
+.ring b{font-family:var(--serif);font-weight:500;font-size:34px;letter-spacing:-.04em;line-height:1;font-variant-numeric:lining-nums}
+.ring.xs{width:34px;height:34px} .ring.xs circle{stroke-width:11} .ring.xs b{display:none}
+.ring.xl{width:148px;height:148px} .ring.xl circle{stroke-width:8} .ring.xl b{font-size:58px}
+.ring.still .on{animation:none}
+.rchip{display:inline-flex;align-items:center;gap:11px;margin:18px 0 0;padding:7px 14px 7px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--cream);text-align:left;line-height:1.25;max-width:100%}
+.rchip:hover{background:rgba(255,255,255,.12)}
+.rchip .off{stroke:rgba(255,255,255,.18)} .rchip .on{stroke:var(--cream)}
+.rchip .sc{font-family:var(--serif);font-size:25px;letter-spacing:-.03em;color:var(--cream);white-space:nowrap;line-height:1}
+.rchip .sc small{font-size:15px;color:rgba(245,241,232,.6);letter-spacing:0}
+.rchip .tx{font-size:13px;color:rgba(245,241,232,.78)} .rchip .tx b{display:block;color:var(--cream);font-weight:650;font-size:14px}
+
+.rbox{margin:34px 20px 0;padding:22px 20px 20px;background:var(--card);border:1px solid var(--line);border-radius:24px;scroll-margin-top:20px}
+.rbox h3{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.1;margin:0 0 16px}
+.rtop{display:flex;gap:20px;align-items:center}
+.rtop .w b{display:block;font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.02em;line-height:1.15}
+.rtop .w span{display:block;font-size:14px;color:var(--ink-2)}
+.rdist{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin:20px 0 0;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rdist i{height:8px;border-radius:5px;background:#ebe5d8;overflow:hidden} .rdist i u{display:block;height:100%;border-radius:5px;background:var(--forest-3)}
+.rdist span:nth-child(3n){text-align:right;min-width:1.4em}
+.rtags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.rtags span{background:var(--ok-soft);color:#14613d;border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:600} .rtags span b{font-weight:500;opacity:.75;margin-left:4px}
+.rbox .btn{margin-top:20px} .rbox .fine,.rs .fine{font-size:13px;line-height:1.45;color:var(--ink-2);margin:14px 0 0}
+.rs{position:fixed;inset:0;z-index:55;background:rgba(10,28,22,.6);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both}
+.rs-card{position:relative;width:100%;max-width:560px;max-height:94dvh;overflow:auto;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));animation:rise .4s var(--ease) both}
+@media (min-width:600px){.rs{align-items:center}.rs-card{border-radius:28px}}
+.rs :focus-visible,.rbox :focus-visible{outline-color:var(--forest)}
+.rs h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:0 44px 4px 0;overflow-wrap:anywhere}
+.rs .x{position:absolute;right:14px;top:16px;width:44px;height:44px;border:none;border-radius:50%;background:#e8e1d2;font-size:24px;line-height:1}
+.rs .dial{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 18px}
+.rs .dial>span:last-child{font-weight:650;min-height:1.5em;color:var(--forest-3)}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;border:0;padding:0;margin:0}
+.nums button{height:50px;border-radius:15px;border:1.5px solid var(--line-2);background:var(--card);font-family:var(--serif);font-size:21px;transition:background .2s,color .2s}
+.nums button.in{background:var(--ok-soft);border-color:#b5dcc5}
+.nums button.on{background:var(--forest);border-color:var(--forest);color:var(--lime)}
+.rs .q{font-weight:650;margin:22px 0 10px} .rs .q span{font-weight:400;color:var(--ink-2)}
+.tagp{display:flex;flex-wrap:wrap;gap:8px}
+.tagp button{border:1.5px solid var(--line-2);background:var(--card);border-radius:99px;min-height:42px;padding:8px 15px;font-size:14.5px;font-weight:600}
+.tagp button.on{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.rs .field{margin-top:10px} .rs .ferr{color:var(--bad);font-size:14px;font-weight:600;margin:12px 0 0}
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .meter i{transform:none} }
 </style>
 </head>
@@ -326,6 +371,7 @@ let P=null, email=null;                  // perfil del usuario conectado
 let rid=null, scanned=null, unwatch=null;
 let draft = L.get('draft', {name:'', allergens:[], traces:false}), step=0;
 let filter='mine';
+let RT=null, mine=null, wantRate=false;   // valoración pública del restaurante abierto, la mía, y si hay que abrir la hoja al volver de entrar
 const nowISO = () => new Date().toISOString();
 /* Consentimiento explícito para guardar las alergias (dato de salud, RGPD art. 9) */
 const consentHtml = on => `<label class="consent" id="csl"><input type="checkbox" id="cs" ${on?'checked':''}><span>Acepto el <a href="${TERMS_URL}#clientes" target="_blank" rel="noopener">aviso</a> y doy mi consentimiento para que se guarden mis alergias (son un dato de salud) solo para enseñarme qué platos puedo comer. <a href="${TERMS_URL}#privacidad" target="_blank" rel="noopener">Privacidad</a>.</span></label>`;
@@ -550,22 +596,25 @@ const isCartaM = m => m && m.kind==='carta';
 const rdateHtml = m => isCartaM(m) ? 'Carta' : `${esc(fmtDate(m.date))}${m.price?` · ${esc(m.price)}`:''}`;
 const emptyTxt = m => isCartaM(m) ? 'El restaurante todavía no ha añadido platos a su carta.' : 'El restaurante todavía no ha marcado los platos de hoy.';
 async function openMenu(){
-  let data = scanned;
+  let data = scanned; RT=null; mine=null;
+  const rates = rid ? loadRating() : null;
   if(rid){
     const anim = P ? new Promise(r=>scanning(r)) : Promise.resolve();
     try{ data = await fetchMenu() }catch(e){ return fatal('Sin <em>conexión</em>.', e.message) }
     if(!data) return fatal('Restaurante <em>no encontrado</em>.', 'Puede que el QR sea antiguo o que el restaurante haya cerrado su cuenta.');
     scanned=data;
     L.set('recent', [{rid, name:data.name}, ...L.get('recent',[]).filter(r=>r.rid!==rid)].slice(0,6));
-    await anim;
+    // la nota nunca retrasa el menú: si tarda, aparece después
+    await Promise.all([anim, Promise.race([rates, new Promise(r=>setTimeout(r,600))])]);
   } else if(P) await new Promise(r=>scanning(r));
   showMenu();
+  if(wantRate){ wantRate=false; if(rates) rates.then(()=>RT && openRate()) }
   stopWatch();
   if(rid) unwatch = DB.watchMenu(rid, async()=>{
     try{ const d=await fetchMenu(); if(!d) return; scanned=d; if(document.getElementById('list')){ showMenu(true); toast('El restaurante acaba de actualizar el menú') } }catch{}
   });
 }
-function backToMenu(){ if(scanned) showMenu(); else boot() }
+function backToMenu(){ wantRate=false; if(scanned) showMenu(); else boot() }
 
 /* ---------- que una pestaña abierta nunca enseñe el menú de otro día ----------
    Al volver a la pestaña, al cambiar de día y cada pocos minutos se vuelve a pedir el menú;
@@ -602,6 +651,7 @@ function guestMenu(quiet){
         <div class="rdate">${rdateHtml(m)}</div>
         <div class="rname">${esc(m.name)}</div>
         <p class="gsub">${tot?`${isCartaM(m)?'Carta':'Menú del día'} · ${tot} platos${free?` · ${free} sin alérgenos declarados`:''}${unr.length?` · ${unr.length} sin revisar`:''}`:emptyTxt(m)}</p>
+        <div id="rchipBox"></div>
         <div class="upsell">
           <div class="up-ico">${CHECK}</div>
           <div class="up-txt"><b>¿Tienes alergias?</b><span>Crea tu perfil en 30 segundos y te marcamos qué platos puedes comer.</span></div>
@@ -617,10 +667,103 @@ function guestMenu(quiet){
     }).join('')}${unr.length?`<section class="course rev"><h4>Sin revisar<span>${unr.length} ${unr.length===1?'plato':'platos'}</span></h4>
       <p class="rhint">El restaurante todavía no ha confirmado los alérgenos de ${unr.length===1?'este plato':'estos platos'}. Pregunta al personal antes de pedir${unr.length===1?'lo':'los'}.</p>
       ${unr.map(d=>{ const al=dishAlgs(d); return `<article class="gc rev" style="--i:${i++}"><span class="revtag">Sin revisar</span><b>${esc(d.name)}</b>${al.length?`<div class="agl">${al.map(agChip).join('')}</div>`:''}</article>` }).join('')}</section>`:''}</div>
+    <div id="rbox"></div>
     <div class="disc"><span>ⓘ</span><span>Esta información la declara el restaurante. Si tienes alguna alergia, coméntalo con el personal antes de pedir. Solo se indican los 14 alérgenos oficiales. <a href="${TERMS_URL}#clientes" target="_blank" rel="noopener">Aviso legal</a></span></div>
     <div style="height:110px"></div>
     <div class="gfoot"><button class="btn forest" onclick="step=1;onboarding()">${CHECK}<span>¿Qué puedo comer yo?</span></button></div>`;
   if(quiet) root.querySelectorAll('.gc, .gfoot').forEach(e=>e.style.animation='none');
+  renderRating(quiet);
+}
+
+/* ---------- valoraciones ---------- */
+async function loadRating(){
+  const id=rid;
+  try{
+    const [all, my] = await Promise.all([DB.ratings([id]), DB.myRating(id).catch(()=>null)]);
+    if(id!==rid) return;
+    RT = all && all[id] || null; mine = my;
+    if(document.getElementById('list')) renderRating();
+  }catch{}
+}
+function renderRating(still){
+  const c=document.getElementById('rchipBox'), b=document.getElementById('rbox'); if(!c||!b) return;
+  if(!RT){ c.innerHTML=b.innerHTML=''; return }
+  const r=RT, has=r.avg!=null, st=still?' still':'';
+  c.innerHTML = `<button class="rchip" onclick="document.getElementById('rbox').scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'})">${ringHtml(r.avg,'xs'+st)}${has?`<span class="sc">${fmtScore(r.avg)}<small>/10</small></span>`:''}<span class="tx"><b>${has?`Clientes: ${rateWord(r.avg).toLowerCase()}`:'Aún sin nota de clientes'}</b>${nDishes(r.dishes)} · ${r.n?nRatings(r.n):'sin valoraciones'}</span></button>`;
+  const falta=RATE_MIN-r.n, max=has?Math.max(...r.dist):0, tg=has?topTags(r):[];
+  b.innerHTML = `<section class="rbox"><h3>${has?'Lo que opinan los clientes':'¿Qué tal has comido?'}</h3>
+    <div class="rtop">${ringHtml(r.avg,st)}<div class="w"><b>${has?rateWord(r.avg):r.n?`Falta${falta===1?'':'n'} ${falta} para tener nota`:'Todavía nadie ha valorado'}</b><span>${r.n?nRatings(r.n):`La nota sale con ${RATE_MIN} valoraciones`}</span><span>${nDishes(r.dishes)}</span></div></div>
+    ${has?`<div class="rdist" role="img" aria-label="${RATE_BANDS.map((l,i)=>`Notas de ${l}: ${r.dist[i]}`).join('. ')}">${RATE_BANDS.map((l,i)=>`<span>${l}</span><i><u style="width:${r.dist[i]/max*100}%"></u></i><span>${r.dist[i]}</span>`).join('')}</div>`:''}
+    ${tg.length?`<div class="rtags">${tg.map(t=>`<span>${RATE_TAGS[t.k]}<b>${t.n}</b></span>`).join('')}</div>`:''}
+    <button class="btn ${mine?'line':'forest'} block" onclick="openRate()">${mine?`Tu nota es un ${mine.score} · Cambiar`:'Valorar este restaurante'}</button>
+    <p class="fine">La nota es la opinión de los clientes sobre su visita. No indica si un plato es seguro para ti.</p></section>`;
+}
+let rateBack=null;
+function closeRate(){ const e=document.querySelector('.rs'); if(!e) return; e.remove(); document.body.style.overflow=''; removeEventListener('keydown',rateKey); if(rateBack&&rateBack.isConnected) rateBack.focus() }
+function rateKey(e){
+  if(e.key==='Escape') return closeRate();
+  if(e.key!=='Tab') return;
+  const f=[...document.querySelectorAll('.rs button:not([disabled]), .rs input')].filter(x=>x.offsetParent), a=f[0], z=f.at(-1);
+  if(e.shiftKey && document.activeElement===a){ e.preventDefault(); z.focus() } else if(!e.shiftKey && document.activeElement===z){ e.preventDefault(); a.focus() }
+}
+function rateSheet(body){
+  let e=document.querySelector('.rs');
+  if(!e){
+    rateBack=document.activeElement;
+    e=document.createElement('div'); e.className='rs'; e.setAttribute('role','dialog'); e.setAttribute('aria-modal','true'); e.setAttribute('aria-label','Valorar el restaurante');
+    e.onclick=x=>{ if(x.target===e) closeRate() }; document.body.appendChild(e); document.body.style.overflow='hidden'; addEventListener('keydown',rateKey);
+  }
+  e.innerHTML=`<div class="rs-card">${body}<button class="x" onclick="closeRate()" aria-label="Cerrar">×</button></div>`;
+  e.querySelector('.x').focus();
+  return e;
+}
+/* Para valorar hace falta una cuenta con correo: así cada persona cuenta una sola vez */
+async function openRate(){
+  let can; try{ can=await DB.canRate() }catch(e){ return toast(e.message) }
+  if(can==='none'){
+    rateSheet(`<h2>Valora con tu cuenta</h2><p class="fine" style="font-size:15px">Así cada persona pone una sola nota y nadie puede inflarla. El restaurante no ve quién la ha puesto.</p>
+      <button class="btn forest block" style="margin-top:20px" onclick="closeRate();wantRate=true;loginView()">Ya tengo cuenta</button>
+      <button class="btn line block" style="margin-top:10px" onclick="closeRate();wantRate=true;step=1;onboarding()">Crear mi perfil</button>`);
+    return;
+  }
+  if(can==='anon'){
+    const e=rateSheet(`<h2>Añade tu correo para valorar</h2><p class="fine" style="font-size:15px">Ahora usas la app sin cuenta. Con un correo, cada persona pone una sola nota. Tu perfil se queda como está.</p>
+      <form novalidate><div class="field"><label for="rem">Correo electrónico</label><input id="rem" type="email" autocomplete="email"></div>
+      <div class="field"><label for="rpw">Contraseña (mínimo 6 caracteres)</label><input id="rpw" type="password" autocomplete="new-password"></div>
+      <p class="ferr" role="alert" hidden></p><button class="btn forest block" style="margin-top:18px">Guardar mi cuenta</button></form>`);
+    e.querySelector('form').onsubmit=async ev=>{
+      ev.preventDefault(); const b=e.querySelector('form .btn'), er=e.querySelector('.ferr'), em=document.getElementById('rem').value.trim(); b.disabled=true; er.hidden=true;
+      try{
+        const r=await DB.upgrade(em, document.getElementById('rpw').value);
+        if(!r.needsConfirm){ email=em; return openRate() }
+        rateSheet(`<h2>Mira tu correo</h2><p class="fine" style="font-size:15px">Te hemos enviado un enlace a <b>${esc(em)}</b>. Ábrelo, vuelve aquí y pulsa el botón para poner tu nota.</p><button class="btn forest block" style="margin-top:20px" onclick="openRate()">Ya lo he confirmado</button>`);
+      }catch(x){ er.textContent=x.message; er.hidden=false; b.disabled=false }
+    };
+    return;
+  }
+  let score=mine?mine.score:0; const tags=new Set(mine?mine.tags:[]);
+  const e=rateSheet(`<h2>¿Qué tal en ${esc(scanned.name)}?</h2>
+    <div class="dial"><span id="rdial"></span><span id="rword" aria-live="polite"></span></div>
+    <div class="nums" role="group" aria-label="Tu nota del 1 al 10">${Array.from({length:10},(_,i)=>`<button data-s="${i+1}">${i+1}</button>`).join('')}</div>
+    <p class="q">¿Qué te ha gustado? <span>Opcional</span></p>
+    <div class="tagp">${Object.entries(RATE_TAGS).map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('')}</div>
+    <p class="ferr" role="alert" hidden></p>
+    <button class="btn forest block" id="rgo" style="margin-top:24px"></button>
+    ${mine?'<button class="btn ghost block" id="rdel" style="color:var(--bad);margin-top:4px">Borrar mi nota</button>':''}
+    <p class="fine">Valora tu visita. Es anónima para el restaurante. Si has tenido una reacción alérgica, avisa al personal y llama al 112.</p>`);
+  const go=document.getElementById('rgo'), er=e.querySelector('.ferr');
+  const paint=()=>{
+    document.getElementById('rdial').innerHTML=ringHtml(score,'xl still');
+    document.getElementById('rword').textContent=score?rateWord(score):'Toca un número';
+    e.querySelectorAll('[data-s]').forEach(b=>{ const n=+b.dataset.s; b.classList.toggle('on',n===score); b.classList.toggle('in',n<score); b.setAttribute('aria-pressed',n===score) });
+    go.disabled=!score; go.textContent=score?`Publicar un ${score}`:'Elige una nota';
+  };
+  e.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ score=+b.dataset.s; paint() });
+  e.querySelectorAll('[data-t]').forEach(b=>{ const k=b.dataset.t, p=()=>{ b.classList.toggle('on',tags.has(k)); b.setAttribute('aria-pressed',tags.has(k)) }; p(); b.onclick=()=>{ tags.has(k)?tags.delete(k):tags.add(k); p() } });
+  const run=async(fn,msg)=>{ go.disabled=true; er.hidden=true; try{ await fn(); closeRate(); toast(msg); await loadRating() }catch(x){ er.textContent=x.message; er.hidden=false; go.disabled=false } };
+  go.onclick=()=>run(()=>DB.rate(rid,{score,tags:[...tags]}), mine?'Nota cambiada':'¡Gracias por tu nota!');
+  const del=document.getElementById('rdel'); if(del) del.onclick=()=>run(()=>DB.unrate(rid),'Nota borrada');
+  paint();
 }
 
 /* ---------- animación de "leyendo el menú" ---------- */
@@ -663,10 +806,12 @@ function results(quiet){
         ${tot?`<div class="meter">${n.ok?`<i class="ok" style="flex:${n.ok}"></i>`:''}${n.warn?`<i class="warn" style="flex:${n.warn};animation-delay:.25s"></i>`:''}${n.bad?`<i class="bad" style="flex:${n.bad};animation-delay:.45s"></i>`:''}${n.rev?`<i class="rev" style="flex:${n.rev};animation-delay:.6s"></i>`:''}</div>
         <div class="mleg"><span><i style="background:var(--lime)"></i>${n.ok} para ti</span>${n.warn?`<span><i style="background:#f2b84b"></i>${n.warn} con trazas</span>`:''}<span><i style="background:rgba(255,255,255,.3)"></i>${n.bad} no aptos</span>${n.rev?`<span><i style="background:repeating-linear-gradient(45deg,#f2b84b 0 2px,transparent 2px 4px)"></i>${n.rev} sin revisar</span>`:''}</div>`:''}
         <div class="forwho">Según tu perfil: ${u.allergens.map(k=>`<span class="pill">${icon(k)}${esc(ALG_BY[k].n)}</span>`).join('')} <button onclick="profile()">cambiar</button></div>
+        <div id="rchipBox"></div>
       </div>
     </header>
     ${tot?`<div class="seg" id="seg"><span class="knob" id="knob"></span><button data-f="mine" class="${filter==='mine'?'on':''}">Para mí · ${yes}</button><button data-f="all" class="${filter==='all'?'on':''}">${carta?'Toda la carta':'Todo el menú'} · ${tot}</button></div>`:''}
     <div id="list"></div>
+    <div id="rbox"></div>
     <div class="disc"><span>ⓘ</span><span>Esta información la declara el restaurante. Antes de pedir, coméntalo con el personal: puedes enseñarles tu tarjeta de alergias. Solo se tienen en cuenta los 14 alérgenos oficiales. <a href="${TERMS_URL}#clientes" target="_blank" rel="noopener">Aviso legal</a></span></div>
     <div style="height:110px"></div>
     <button class="btn forest fab" onclick="waiter()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h4"/><circle cx="16.5" cy="12" r="1.8"/></svg><span>Enseñar al camarero</span></button>`;
@@ -674,6 +819,7 @@ function results(quiet){
   const seg=document.getElementById('seg');
   if(seg){ seg.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); knob(); renderList(rows) }; requestAnimationFrame(knob); document.fonts && document.fonts.ready.then(knob) }
   renderList(rows, quiet);
+  renderRating(quiet);
   const c=document.getElementById('count');
   if(c && !quiet){ const t0=performance.now(), dur=reduceMotion()?0:900; const tick=now=>{ const p=Math.min(1,(now-t0)/(dur||1)); c.textContent=Math.round(yes*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick) }; requestAnimationFrame(tick) }
   if(!quiet && navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(yes?[10,40,10]:[30]);
@@ -736,9 +882,10 @@ function home(fresh){
         <div class="cta">${P.traces?'Tolero trazas':'Sin trazas, por favor'} · Toca para enseñarla al camarero →</div>
       </button>
       <div class="howto"><div class="phone"><div class="q"></div></div><div><b>Escanea el QR del menú</b><p>Abre la cámara del móvil y apunta al código que hay junto a la carta o al menú del día.</p></div></div>
-      ${rec.length?`<div class="sec">Tus restaurantes</div><div class="recent">${rec.map(r=>`<a href="#r=${esc(r.rid)}"><span class="ini">${esc(initials(r.name))}</span><span class="t"><b>${esc(r.name)}</b><span>Ver qué puedo comer</span></span>${CHEV.replace('m6 9 6 6 6-6','m9 6 6 6-6 6')}</a>`).join('')}</div>`:''}
+      ${rec.length?`<div class="sec">Tus restaurantes</div><div class="recent">${rec.map(r=>`<a href="#r=${esc(r.rid)}"><span class="ini">${esc(initials(r.name))}</span><span class="t"><b>${esc(r.name)}</b><span data-rt="${esc(r.rid)}">Ver qué puedo comer</span></span>${CHEV.replace('m6 9 6 6 6-6','m9 6 6 6-6 6')}</a>`).join('')}</div>`:''}
     </div></div>`;
   stagger(document.getElementById('hm'));
+  if(rec.length) DB.ratings(rec.map(r=>r.rid)).then(all=>{ if(all) document.querySelectorAll('[data-rt]').forEach(e=>{ const r=all[e.dataset.rt]; if(r) e.textContent = `${r.avg!=null?`${fmtScore(r.avg)}/10 · `:''}${nDishes(r.dishes)}` }) }).catch(()=>{});
 }
 
 /* ---------- perfil ---------- */
@@ -776,12 +923,13 @@ async function deleteProfile(skipAsk){
   if(!skipAsk && !confirm(`Se borrarán tu nombre, tus alergias${email?' y tu cuenta ('+email+')':''}. No se puede deshacer. ¿Borrar?`)) return;
   let r; try{ r=await DB.deleteAccount() }catch(e){ return toast('No se ha podido borrar: '+e.message) }
   P=null; email=null; draft={name:'',allergens:[],traces:false}; L.del('draft');
+  if(rid) await loadRating();   // sus notas se han borrado con la cuenta
   toast(r.full ? 'Cuenta borrada' : 'Alergias borradas. Para borrar también tu correo, escríbenos');
   if(scanned) showMenu(); else { stopWatch(); clearHash(); boot() }
 }
 async function logout(){
   if(!confirm('¿Cerrar sesión en este móvil?')) return;
-  await DB.signOut(); P=null; email=null; draft={name:'',allergens:[],traces:false}; L.del('draft'); if(scanned){ showMenu(); toast('Has cerrado sesión') } else { stopWatch(); clearHash(); boot() }
+  await DB.signOut(); P=null; email=null; mine=null; draft={name:'',allergens:[],traces:false}; L.del('draft'); if(scanned){ showMenu(); toast('Has cerrado sesión') } else { stopWatch(); clearHash(); boot() }
 }
 
 /* ---------- tarjeta para enseñar al camarero ---------- */

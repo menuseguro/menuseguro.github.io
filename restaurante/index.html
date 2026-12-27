@@ -18,9 +18,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../comun/config.js?v=7"></script>
-<script src="../comun/alergenos.js?v=7"></script>
-<script src="../comun/datos.js?v=7"></script>
+<script src="../comun/config.js?v=8"></script>
+<script src="../comun/alergenos.js?v=8"></script>
+<script src="../comun/valoraciones.js?v=8"></script>
+<script src="../comun/datos.js?v=8"></script>
 <style>
 :root{
   --paper:#f3eee4; --paper-2:#ebe4d6; --card:#fffdf8; --ink:#221d17; --ink-2:#5c5347; --ink-3:#8f8576;
@@ -118,6 +119,13 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:28px;let
 .stats div+div{border-left:1px dashed var(--line-2)}
 .stats b{display:block;font-family:var(--serif);font-size:32px;font-weight:500;line-height:1;letter-spacing:-.03em}
 .stats span{font-size:13px;color:var(--ink-3)}
+.rate{display:flex;align-items:center;gap:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 18px;margin-bottom:8px}
+.rate .tx>b{display:block;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.rate .tx>span{font-size:14px;color:var(--ink-2)}
+.rate .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px} .rate .tg span{font-size:13px;font-weight:600;color:#414e2b;background:var(--olive-soft);border-radius:99px;padding:3px 10px}
+.ring{position:relative;display:inline-grid;place-items:center;width:82px;height:82px;flex:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%} .ring circle{stroke-width:9} .ring .off{stroke:var(--line)} .ring .on{stroke:var(--tomato)}
+.ring b{font-family:var(--serif);font-weight:500;font-size:29px;letter-spacing:-.04em;line-height:1;font-variant-numeric:lining-nums}
 
 /* ---------- platos ---------- */
 .course{margin-top:34px}
@@ -707,6 +715,7 @@ function viewMenu(){
       </div>
     </section>
     <div class="stats" id="stats"></div>
+    <div id="rate"></div>
     <div id="revnote"></div>
     <p class="muted small" style="margin:10px 2px 0">${isCarta()?'Organiza tu carta en las secciones que quieras (Carnes, Pescados, Pizzas…) y añade sus platos con <b>+</b>. Se quedan publicados hasta que los cambies o los quites.':'Añade los platos que sirves hoy con <b>+</b>.'} Toca un plato para marcar sus alérgenos: elige <b style="color:var(--tomato)">contiene</b> o <b style="color:var(--ochre)">trazas</b> y toca cada alérgeno. Todo se guarda y se publica solo.</p>
     ${courses().map(([c,label,one])=>`
@@ -716,6 +725,14 @@ function viewMenu(){
         <button class="add" onclick="addSheet('${c}')"><span class="plus">+</span><span>${isCarta()?`Añadir un plato a ${esc(label)}`:`Añadir un ${one}`}</span></button>
       </section>`).join('')}
     ${isCarta()?`<button class="btn add-sec" onclick="sectionSheet()">+ Nueva sección</button>`:''}`;
+  renderRate();
+}
+/* La nota que ven los clientes. Si la base de datos aún no tiene valoraciones, no sale nada. */
+async function renderRate(){
+  const id=R.id; let all; try{ all=await DB.ratings([id]) }catch{ return }
+  const r=all && all[id], el=document.getElementById('rate'); if(!r || !el || !R || R.id!==id) return;
+  const has=r.avg!=null, f=RATE_MIN-r.n, tg=has?topTags(r):[];
+  el.innerHTML=`<div class="rate">${ringHtml(r.avg)}<div class="tx"><b>${has?`${rateWord(r.avg)}`:'Aún no tienes nota'}</b><span>${has?`${nRatings(r.n)} de clientes · ${nDishes(r.dishes)}`:`${r.n?`Llevas ${nRatings(r.n)}. Con ${f} más se publica tu nota media.`:`Se publica cuando ${RATE_MIN} clientes te valoren desde tu menú.`}`}</span>${tg.length?`<div class="tg">${tg.map(t=>`<span>${RATE_TAGS[t.k]} · ${t.n}</span>`).join('')}</div>`:''}</div></div>`;
 }
 
 /* ---------- añadir plato: repetir uno guardado o crear uno nuevo ---------- */

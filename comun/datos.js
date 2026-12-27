@@ -104,6 +104,26 @@ function supabaseDB(app){
     async profile(){ return ok(await sb.from('profiles').select('name,allergens,traces,consent_at').eq('id',uid).maybeSingle()) },
     async saveProfile(p){ ok(await sb.from('profiles').upsert({id:uid, name:p.name, allergens:p.allergens, traces:p.traces, consent_at:p.consent_at||null})) },
     async deleteProfile(){ ok(await sb.from('profiles').delete().eq('id',uid)) },
+    /* ---- valoraciones (supabase/actualizacion-5.sql) ----
+       ratings devuelve {idRestaurante:{dishes,n,avg,dist,tags}}, o null si la base de datos
+       todavía no tiene la actualización: entonces las apps no enseñan nada de valoraciones. */
+    async ratings(rids){
+      const ids=rids.filter(x=>UUID_RE.test(x)); if(!ids.length) return {};
+      const {data,error}=await sb.rpc('ratings_summary',{rids:ids}); if(error) return null;
+      return Object.fromEntries(data.map(r=>[r.restaurant_id,r]));
+    },
+    /* 'ok' = puede valorar · 'anon' = prueba sin correo · 'none' = sin sesión */
+    async canRate(){
+      let {data:{session:s}}=await sb.auth.getSession(); if(!s) return 'none';
+      if(s.user.is_anonymous){ const r=await sb.auth.refreshSession(); s=r.data.session||s }   // por si acaba de confirmar el correo
+      return s.user.is_anonymous ? 'anon' : 'ok';
+    },
+    async myRating(rid){ if(!uid) return null; return ok(await sb.from('ratings').select('score,tags').eq('restaurant_id',rid).eq('user_id',uid).maybeSingle()) },
+    async rate(rid,{score,tags}){
+      const {error}=await sb.from('ratings').upsert({restaurant_id:rid,user_id:uid,score,tags});
+      if(error) throw /row-level security/i.test(error.message) ? new Error('No puedes valorar este restaurante con esta cuenta.') : niceError(error);
+    },
+    async unrate(rid){ ok(await sb.from('ratings').delete().eq('restaurant_id',rid).eq('user_id',uid)) },
     /* Borrar la cuenta entera, correo incluido. Por cascada se van también el restaurante,
        sus platos y el perfil. Necesita la función delete_my_account (supabase/actualizacion-3.sql);
        si aún no está instalada, al menos se borran todos los datos y se avisa. */
@@ -112,6 +132,7 @@ function supabaseDB(app){
       let full=true;
       if(error){
         full=false;
+        await sb.from('ratings').delete().eq('user_id',uid);   // si la tabla aún no existe, no pasa nada
         ok(await sb.from('profiles').delete().eq('id',uid));
         ok(await sb.from('restaurants').delete().eq('owner',uid));
       }
@@ -128,7 +149,7 @@ function supabaseDB(app){
 function demoDB(app){
   const KEY='msdb', SKEY='msdb.session.'+app;
   const load = () => { try{ return JSON.parse(localStorage.getItem(KEY)) || {} }catch{ return {} } };
-  const db = () => { const d=load(); d.users??=[]; d.restaurants??=[]; d.dishes??=[]; d.profiles??=[]; return d };
+  const db = () => { const d=load(); d.users??=[]; d.restaurants??=[]; d.dishes??=[]; d.profiles??=[]; d.ratings??=[]; return d };
   const save = d => localStorage.setItem(KEY, JSON.stringify(d));
   const id = () => crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16));
   const hash = s => { let h=5381; for(const ch of s) h=((h<<5)+h+ch.charCodeAt(0))|0; return 'h'+(h>>>0).toString(36) };
@@ -185,11 +206,32 @@ function demoDB(app){
     async profile(){ const p=db().profiles.find(x=>x.id===uid()); return wait(p?{name:p.name,allergens:p.allergens,traces:p.traces,consent_at:p.consent_at||null}:null) },
     async saveProfile(p){ const d=db(); d.profiles=d.profiles.filter(x=>x.id!==uid()); d.profiles.push({id:uid(),name:p.name,allergens:p.allergens,traces:p.traces,consent_at:p.consent_at||null}); save(d) },
     async deleteProfile(){ const d=db(); d.profiles=d.profiles.filter(x=>x.id!==uid()); save(d) },
+    async ratings(rids){
+      const d=db(), out={};
+      for(const rid of rids){
+        if(!d.restaurants.some(r=>r.id===rid)) continue;
+        const v=d.ratings.filter(x=>x.restaurant_id===rid), n=v.length, show=n>=RATE_MIN, c={};
+        v.forEach(x=>x.tags.forEach(k=>c[k]=(c[k]||0)+1));
+        out[rid]={dishes:d.dishes.filter(x=>x.restaurant_id===rid && x.name.trim()).length, n,
+          avg: show ? Math.round(v.reduce((a,x)=>a+x.score,0)/n*10)/10 : null,
+          dist: show ? [9,7,5,3,1].map(lo=>v.filter(x=>x.score===lo||x.score===lo+1).length) : null,
+          tags: show ? Object.entries(c).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n) : null};
+      }
+      return wait(out);
+    },
+    async canRate(){ const u=db().users.find(x=>x.id===uid()); return !u?'none':u.email?'ok':'anon' },
+    async myRating(rid){ const r=db().ratings.find(x=>x.restaurant_id===rid && x.user_id===uid()); return wait(r?{score:r.score,tags:r.tags}:null) },
+    async rate(rid,{score,tags}){
+      const d=db(); if(d.restaurants.some(r=>r.id===rid && r.owner===uid())) throw new Error('No puedes valorar este restaurante con esta cuenta.');
+      d.ratings=d.ratings.filter(x=>!(x.restaurant_id===rid && x.user_id===uid())); d.ratings.push({restaurant_id:rid,user_id:uid(),score,tags}); save(d); return wait();
+    },
+    async unrate(rid){ const d=db(); d.ratings=d.ratings.filter(x=>!(x.restaurant_id===rid && x.user_id===uid())); save(d); return wait() },
     async deleteAccount(){
       const d=db(), me=uid(), rids=d.restaurants.filter(r=>r.owner===me).map(r=>r.id);
       d.dishes=d.dishes.filter(x=>!rids.includes(x.restaurant_id));
       d.restaurants=d.restaurants.filter(r=>r.owner!==me);
       d.profiles=d.profiles.filter(x=>x.id!==me);
+      d.ratings=d.ratings.filter(x=>x.user_id!==me && !rids.includes(x.restaurant_id));
       d.users=d.users.filter(u=>u.id!==me);
       save(d); localStorage.removeItem(SKEY); return wait({full:true});
     },
