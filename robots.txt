@@ -1,5 +1,0 @@
-# Las apps (restaurante/ y alergias/) llevan "noindex": no se bloquean aquí para que Google pueda leerlo
-User-agent: *
-Allow: /
-
-Sitemap: https://menuseguro.github.io/sitemap.xml
